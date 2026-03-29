@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draoui Ines – Dev &amp; Commercial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ══════════════════════════ TOKENS ══════════════════════════ */
+    :root {
+      --bg:    #080b14;
+      --bg2:   #0d1120;
+      --bg3:   #111828;
+      --neon:  #c678dd;
+      --neon2: #e06c75;
+      --cyan:  #56b6c2;
+      --green: #98c379;
+      --gold:  #e5c07b;
+      --txt:   #abb2bf;
+      --hi:    #ffffff;
+      --bdr:   rgba(198,120,221,.18);
+      --glow:  0 0 28px rgba(198,120,221,.32);
+      --glow2: 0 0 28px rgba(224,108,117,.32);
+      --grad:  linear-gradient(135deg,#c678dd,#e06c75);
+      --grad2: linear-gradient(135deg,#e06c75,#e5c07b);
+      --card:  rgba(13,17,32,.8);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--neon); border-radius:3px; }
+
+    /* ══ MATRIX CANVAS ══ */
+    #mc { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.07; }
+
+    /* ══ NAV ══ */
+    nav {
+      position:fixed; top:0; width:100%; z-index:999;
+      background: rgba(8,11,20,.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--bdr);
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 0 6%; height:62px;
+    }
+    .nl { font-family:'Fira Code',monospace; font-size:1rem; color:var(--neon); letter-spacing:1px; }
+    .nl .bk { animation:blink 1.1s step-end infinite; }
+    @keyframes blink { 50%{opacity:0} }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a {
+      font-family:'Fira Code',monospace;
+      color:var(--txt); text-decoration:none;
+      font-size:.8rem; letter-spacing:.4px;
+      transition:color .2s;
+      position:relative;
+    }
+    .nav-links a::before { content:'❯ '; color:var(--neon); opacity:0; transition:opacity .2s; }
+    .nav-links a:hover::before { opacity:1; }
+    .nav-links a:hover { color:var(--hi); }
+    .hb { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hb span { width:26px; height:2px; background:var(--neon); border-radius:2px; transition:.3s; }
+
+    /* ══ HERO ══ */
+    #hero {
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      padding:100px 6% 70px;
+      position:relative; overflow:hidden;
+    }
+    #hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(198,120,221,.055) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(198,120,221,.055) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    #hero::after {
+      content:'';
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:800px; height:800px; border-radius:50%;
+      background: radial-gradient(circle, rgba(198,120,221,.1) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .hero-inner {
+      position:relative; z-index:1;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:4rem; align-items:center; max-width:1100px; margin:0 auto;
+    }
+
+    /* hero left */
+    .hero-prompt {
+      font-family:'Fira Code',monospace;
+      font-size:.85rem; color:var(--green);
+      margin-bottom:1rem;
+      display:flex; align-items:center; gap:.5rem;
+    }
+    .hero-prompt .ps { color:var(--neon); }
+    .hero-name {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(2.4rem,5vw,3.9rem);
+      font-weight:700; color:var(--hi);
+      line-height:1.1; margin-bottom:.5rem;
+    }
+    .hero-name .ac { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero-role {
+      font-family:'Fira Code',monospace;
+      font-size:clamp(.88rem,2vw,1.1rem);
+      color:var(--gold); margin-bottom:1.6rem; min-height:1.6em;
+    }
+    .hero-role .cur {
+      display:inline-block; width:9px; height:1em;
+      background:var(--gold); vertical-align:text-bottom;
+      animation:blink 1s step-end infinite;
+    }
+    .hero-desc { color:var(--txt); font-size:.96rem; line-height:1.85; max-width:480px; margin-bottom:2rem; }
+    .hero-badges { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2rem; }
+    .badge {
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.3rem .85rem; border-radius:30px;
+      font-size:.77rem; font-weight:500;
+      border:1px solid var(--bdr);
+      background:rgba(198,120,221,.07);
+      color:var(--neon);
+      transition:all .2s;
+    }
+    .badge:hover { background:rgba(198,120,221,.18); transform:translateY(-2px); box-shadow:var(--glow); }
+    .badge.r { color:var(--neon2); border-color:rgba(224,108,117,.25); background:rgba(224,108,117,.07); }
+    .badge.c { color:var(--cyan);  border-color:rgba(86,182,194,.25);  background:rgba(86,182,194,.07); }
+    .badge.g { color:var(--gold);  border-color:rgba(229,192,123,.25); background:rgba(229,192,123,.07); }
+    .hero-btns { display:flex; flex-wrap:wrap; gap:1rem; }
+    .btn-neon {
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.72rem 1.9rem; border-radius:10px;
+      font-size:.9rem; font-weight:600;
+      background:var(--grad); color:#fff; border:none;
+      text-decoration:none;
+      box-shadow:0 0 22px rgba(198,120,221,.4);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .btn-neon:hover { transform:translateY(-3px); box-shadow:0 0 42px rgba(198,120,221,.6); }
+    .btn-ghost {
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.72rem 1.9rem; border-radius:10px;
+      font-size:.9rem; font-weight:600;
+      background:transparent; color:var(--neon);
+      border:1px solid var(--neon); text-decoration:none;
+      transition:all .2s;
+    }
+    .btn-ghost:hover { background:rgba(198,120,221,.1); transform:translateY(-3px); }
+    .hero-strip {
+      display:flex; flex-wrap:wrap; gap:1.5rem;
+      margin-top:2rem; padding-top:1.5rem;
+      border-top:1px solid var(--bdr);
+    }
+    .hs-item { display:flex; align-items:center; gap:.5rem; font-size:.82rem; color:var(--txt); }
+    .hs-item i { color:var(--neon); width:14px; }
+
+    /* hero right – terminal */
+    .hero-term {
+      background:var(--bg3);
+      border:1px solid var(--bdr);
+      border-radius:18px; overflow:hidden;
+      box-shadow:var(--glow), inset 0 0 80px rgba(198,120,221,.03);
+      animation:float 6s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+    .term-bar {
+      background:rgba(255,255,255,.04);
+      padding:.75rem 1.1rem;
+      display:flex; align-items:center; gap:.5rem;
+      border-bottom:1px solid var(--bdr);
+    }
+    .dot { width:12px; height:12px; border-radius:50%; }
+    .dr{background:#ff5f57} .dy{background:#febc2e} .dg{background:#28c840}
+    .term-ttl { margin:0 auto; font-family:'Fira Code',monospace; font-size:.72rem; color:var(--txt); }
+    .term-body { padding:1.4rem 1.7rem; }
+    .tl  { font-family:'Fira Code',monospace; font-size:.82rem; line-height:2.1; }
+    .kw  { color:var(--neon); }
+    .fn  { color:#61afef; }
+    .str { color:var(--green); }
+    .nm  { color:var(--gold); }
+    .cm  { color:#5c6370; font-style:italic; }
+    .rs  { color:var(--neon2); }
+    .i1  { padding-left:1.6rem; }
+    .i2  { padding-left:3.2rem; }
+
+    /* ══ SECTION COMMONS ══ */
+    section { padding:100px 6%; position:relative; }
+    .slbl {
+      font-family:'Fira Code',monospace;
+      font-size:.75rem; color:var(--neon);
+      letter-spacing:2px; text-transform:uppercase;
+      margin-bottom:.55rem;
+      display:flex; align-items:center; gap:.5rem;
+    }
+    .slbl::before { content:'// '; color:rgba(171,178,191,.35); }
+    .stitle {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(1.8rem,3.5vw,2.45rem);
+      font-weight:700; color:var(--hi);
+      margin-bottom:.6rem;
+    }
+    .stitle .ac { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .srule { width:48px; height:3px; border-radius:2px; background:var(--grad); margin-bottom:3.5rem; }
+
+    /* ══ ABOUT ══ */
+    #about { background:var(--bg2); }
+    .ag {
+      display:grid; grid-template-columns:1.1fr 1fr;
+      gap:4rem; align-items:start; max-width:1100px; margin:0 auto;
+    }
+    .at p { color:var(--txt); line-height:1.9; margin-bottom:1rem; font-size:.97rem; }
+    .at strong { color:var(--hi); }
+    .at em { color:var(--neon); font-style:normal; }
+    .astats { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+    .asc {
+      background:var(--card);
+      border:1px solid var(--bdr);
+      border-radius:14px; padding:1.5rem 1.2rem;
+      text-align:center; backdrop-filter:blur(12px);
+      position:relative; overflow:hidden;
+      transition:transform .25s, box-shadow .25s;
+    }
+    .asc::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--grad); }
+    .asc:hover { transform:translateY(-5px); box-shadow:var(--glow); }
+    .asn {
+      font-size:2.4rem; font-weight:700;
+      background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .asl { font-size:.78rem; color:var(--txt); margin-top:.3rem; }
+
+    /* ══ EXPERIENCE ══ */
+    #experience { background:var(--bg); }
+    .tmline { max-width:860px; margin:0 auto; position:relative; }
+    .tmline::before {
+      content:''; position:absolute; left:23px; top:0; bottom:0;
+      width:1px;
+      background:linear-gradient(to bottom,var(--neon),var(--neon2),transparent);
+    }
+    .tli {
+      display:flex; gap:2rem; margin-bottom:2.5rem;
+      opacity:0; transform:translateX(-30px);
+      transition:opacity .7s, transform .7s;
+    }
+    .tli.visible { opacity:1; transform:translateX(0); }
+    .tld {
+      flex-shrink:0; width:48px; height:48px; border-radius:12px;
+      background:var(--card); border:1px solid var(--bdr);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--neon); font-size:1.1rem;
+      box-shadow:var(--glow); z-index:1;
+    }
+    .tlb {
+      background:var(--card); border:1px solid var(--bdr);
+      border-radius:14px; padding:1.5rem 1.8rem 1.4rem;
+      flex:1; backdrop-filter:blur(12px);
+      transition:border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .tlb:hover { border-color:rgba(198,120,221,.45); box-shadow:var(--glow); transform:translateX(5px); }
+    .tlp {
+      font-family:'Fira Code',monospace; font-size:.72rem;
+      color:var(--neon); letter-spacing:.5px; margin-bottom:.6rem;
+      display:inline-block;
+      background:rgba(198,120,221,.1); border:1px solid rgba(198,120,221,.2);
+      padding:.15rem .75rem; border-radius:20px;
+    }
+    .tltitle { font-size:1.05rem; font-weight:600; color:var(--hi); margin-bottom:.3rem; }
+    .tlorg { font-size:.85rem; color:var(--txt); margin-bottom:.7rem; }
+    .tlorg i { color:var(--neon2); margin-right:.3rem; }
+    .tldesc { font-size:.9rem; color:var(--txt); line-height:1.75; }
+    .tltags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.9rem; }
+    .tltag {
+      font-family:'Fira Code',monospace; font-size:.7rem;
+      background:rgba(86,182,194,.1); color:var(--cyan);
+      border:1px solid rgba(86,182,194,.22);
+      border-radius:6px; padding:.18rem .65rem;
+    }
+
+    /* ══ EDUCATION ══ */
+    #education { background:var(--bg2); }
+    .egrid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:1.5rem; max-width:1000px; margin:0 auto;
+    }
+    .ecard {
+      background:var(--card); border:1px solid var(--bdr);
+      border-radius:16px; padding:2rem 1.8rem;
+      backdrop-filter:blur(12px);
+      position:relative; overflow:hidden;
+      opacity:0; transform:translateY(30px);
+      transition:opacity .7s, transform .7s, border-color .25s, box-shadow .25s;
+    }
+    .ecard.visible { opacity:1; transform:translateY(0); }
+    .ecard:hover { border-color:rgba(198,120,221,.45); box-shadow:var(--glow); }
+    .ecard::after {
+      content:''; position:absolute; top:-40px; right:-40px;
+      width:120px; height:120px; border-radius:50%;
+      background:radial-gradient(circle,rgba(198,120,221,.1) 0%,transparent 70%);
+    }
+    .eico {
+      width:50px; height:50px; border-radius:12px;
+      background:rgba(198,120,221,.1); border:1px solid var(--bdr);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.25rem; color:var(--neon); margin-bottom:1.2rem;
+    }
+    .ep { font-family:'Fira Code',monospace; font-size:.72rem; color:var(--neon2); margin-bottom:.5rem; }
+    .ed { font-size:1rem; font-weight:700; color:var(--hi); margin-bottom:.4rem; }
+    .es { font-size:.85rem; color:var(--txt); line-height:1.6; }
+    .ebadge {
+      position:absolute; top:1.2rem; right:1.2rem;
+      font-family:'Fira Code',monospace; font-size:.65rem;
+      background:rgba(152,195,121,.15); color:var(--green);
+      border:1px solid rgba(152,195,121,.3);
+      border-radius:20px; padding:.15rem .65rem;
+    }
+
+    /* ══ PROJECTS ══ */
+    #projects { background:var(--bg); }
+    .pgrid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:1.5rem; max-width:1100px; margin:0 auto;
+    }
+    .pcard {
+      background:var(--card); border:1px solid var(--bdr);
+      border-radius:16px; padding:1.8rem;
+      backdrop-filter:blur(12px);
+      position:relative; overflow:hidden;
+      opacity:0; transform:translateY(30px);
+      transition:opacity .7s, transform .7s, border-color .25s, box-shadow .25s;
+    }
+    .pcard.visible { opacity:1; transform:translateY(0); }
+    .pcard:hover { border-color:rgba(224,108,117,.45); box-shadow:var(--glow2); }
+    .pnum { font-family:'Fira Code',monospace; font-size:.68rem; color:var(--neon); opacity:.4; margin-bottom:.9rem; }
+    .pirow { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+    .pico {
+      width:50px; height:50px; border-radius:12px;
+      background:rgba(224,108,117,.1); border:1px solid rgba(224,108,117,.18);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.25rem; color:var(--neon2);
+    }
+    .parr {
+      width:30px; height:30px; border-radius:8px; border:1px solid var(--bdr);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--txt); font-size:.8rem; transition:all .2s;
+    }
+    .pcard:hover .parr { color:var(--neon2); border-color:rgba(224,108,117,.4); }
+    .ptitle { font-size:1rem; font-weight:700; color:var(--hi); margin-bottom:.5rem; }
+    .pdesc  { font-size:.87rem; color:var(--txt); line-height:1.7; }
+    .ptech  { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+    .ptech span {
+      font-family:'Fira Code',monospace; font-size:.7rem;
+      background:rgba(229,192,123,.1); color:var(--gold);
+      border:1px solid rgba(229,192,123,.22);
+      border-radius:6px; padding:.18rem .65rem;
+    }
+
+    /* ══ SKILLS ══ */
+    #skills { background:var(--bg2); }
+    .scols {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:2.5rem; max-width:1100px; margin:0 auto;
+    }
+    .sgroup { opacity:0; transform:translateY(24px); transition:opacity .7s, transform .7s; }
+    .sgroup.visible { opacity:1; transform:translateY(0); }
+    .sgtitle {
+      font-family:'Fira Code',monospace; font-size:.88rem; color:var(--neon);
+      margin-bottom:1.4rem;
+      display:flex; align-items:center; gap:.6rem;
+    }
+    .sgtitle i { color:var(--gold); }
+    .sbar { margin-bottom:1.2rem; }
+    .sbrt { display:flex; justify-content:space-between; font-size:.83rem; margin-bottom:.45rem; }
+    .sbrt .nm2 { color:var(--txt); font-weight:500; }
+    .sbrt .pc  { font-family:'Fira Code',monospace; color:var(--neon); }
+    .btrack { height:6px; background:rgba(255,255,255,.06); border-radius:10px; overflow:hidden; }
+    .bfill {
+      height:100%; width:0; border-radius:10px;
+      background:var(--grad);
+      box-shadow:0 0 8px rgba(198,120,221,.5);
+      transition:width 1.4s cubic-bezier(.4,0,.2,1);
+    }
+    .bfill.r2 { background:var(--grad2); box-shadow:0 0 8px rgba(224,108,117,.5); }
+    .tchip {
+      display:flex; flex-wrap:wrap; gap:.55rem;
+    }
+    .tc {
+      display:flex; align-items:center; gap:.45rem;
+      padding:.4rem 1rem; border-radius:8px;
+      font-family:'Fira Code',monospace; font-size:.78rem;
+      border:1px solid var(--bdr); background:rgba(255,255,255,.025);
+      color:var(--txt); transition:all .2s;
+    }
+    .tc:hover { border-color:var(--neon); color:var(--neon); background:rgba(198,120,221,.08); transform:scale(1.05); }
+    .sschip {
+      display:flex; flex-wrap:wrap; gap:.55rem;
+    }
+    .sc {
+      font-size:.8rem;
+      background:rgba(198,120,221,.07); color:var(--neon);
+      border:1px solid rgba(198,120,221,.2); border-radius:8px;
+      padding:.4rem 1rem; transition:all .2s;
+    }
+    .sc:hover {
+      background:rgba(198,120,221,.2);
+      transform:translateY(-2px); box-shadow:0 0 12px rgba(198,120,221,.3);
+    }
+
+    /* ══ LANGUAGES ══ */
+    #languages { background:var(--bg); }
+    .lgrid {
+      display:flex; flex-wrap:wrap; gap:1.2rem;
+      justify-content:center; max-width:900px; margin:0 auto;
+    }
+    .lcard {
+      background:var(--card); border:1px solid var(--bdr);
+      border-radius:16px; padding:1.8rem 2rem;
+      text-align:center; min-width:160px; flex:1;
+      backdrop-filter:blur(12px);
+      position:relative; overflow:hidden;
+      transition:all .25s;
+    }
+    .lcard::before {
+      content:''; position:absolute; bottom:0; left:0; right:0;
+      height:2px; background:var(--grad); transform:scaleX(0); transition:transform .25s;
+    }
+    .lcard:hover::before { transform:scaleX(1); }
+    .lcard:hover { border-color:rgba(198,120,221,.4); box-shadow:var(--glow); transform:translateY(-5px); }
+    .lflag { font-size:2.2rem; margin-bottom:.6rem; }
+    .lname { font-weight:700; font-size:1rem; color:var(--hi); }
+    .llvl {
+      display:inline-block; margin-top:.5rem;
+      font-family:'Fira Code',monospace; font-size:.7rem;
+      color:var(--neon); background:rgba(198,120,221,.1);
+      border:1px solid rgba(198,120,221,.2);
+      border-radius:20px; padding:.18rem .75rem;
+    }
+
+    /* ══ CONTACT ══ */
+    #contact { background:var(--bg2); }
+    .ci { max-width:800px; margin:0 auto; }
+    .cgrid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2rem; }
+    .ccard {
+      display:flex; align-items:center; gap:1rem;
+      background:var(--card); border:1px solid var(--bdr);
+      border-radius:14px; padding:1.4rem 1.6rem;
+      text-decoration:none; color:var(--txt);
+      backdrop-filter:blur(12px);
+      transition:all .25s;
+    }
+    .ccard:hover { border-color:rgba(198,120,221,.5); box-shadow:var(--glow); transform:translateY(-4px); }
+    .cico {
+      width:46px; height:46px; border-radius:12px;
+      background:rgba(198,120,221,.1); border:1px solid rgba(198,120,221,.2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem; color:var(--neon); flex-shrink:0;
+    }
+    .clbl { font-family:'Fira Code',monospace; font-size:.7rem; color:var(--txt); margin-bottom:.15rem; }
+    .cval { font-size:.92rem; font-weight:600; color:var(--hi); }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background:var(--bg);
+      border-top:1px solid var(--bdr);
+      text-align:center; padding:1.8rem 6%;
+      font-family:'Fira Code',monospace;
+      font-size:.78rem; color:var(--txt);
+    }
+    footer .n { color:var(--neon); }
+    footer .r { color:var(--neon2); }
+
+    /* ══ REVEAL & RESPONSIVE ══ */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s, transform .7s; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:900px) {
+      .hero-inner { grid-template-columns:1fr; }
+      .hero-term  { display:none; }
+      .ag { grid-template-columns:1fr; }
+      .cgrid { grid-template-columns:1fr; }
+    }
+    @media(max-width:768px) {
+      .nav-links {
+        display:none; flex-direction:column;
+        position:absolute; top:62px; left:0; width:100%;
+        background:rgba(8,11,20,.97); padding:1.2rem 6%;
+        gap:1rem; border-bottom:1px solid var(--bdr);
+      }
+      .nav-links.open { display:flex; }
+      .hb { display:flex; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="mc"></canvas>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nl">draoui_ines<span class="bk">_</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">about</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#languages">languages</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <div class="hb" id="hb" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-inner">
+
+    <!-- Left text -->
+    <div>
+      <div class="hero-prompt"><span class="ps">❯</span> whoami</div>
+      <h1 class="hero-name">Draoui<br><span class="ac">Ines</span></h1>
+      <p class="hero-role"><span id="tw"></span><span class="cur"></span></p>
+      <p class="hero-desc">
+        Ingénieure en Systèmes d'Information &amp; Logiciel, animatrice commerciale passionnée.
+        Je combine technologie et sens du contact pour créer des expériences à valeur ajoutée.
+      </p>
+      <div class="hero-badges">
+        <span class="badge"><i class="fas fa-code"></i> Web Developer</span>
+        <span class="badge r"><i class="fas fa-store"></i> Animatrice Commerciale</span>
+        <span class="badge c"><i class="fas fa-pills"></i> Vente &amp; Pharmacie</span>
+        <span class="badge g"><i class="fas fa-certificate"></i> Secourisme Certifiée</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#experience" class="btn-neon"><i class="fas fa-terminal"></i> Mon Parcours</a>
+        <a href="#contact"    class="btn-ghost"><i class="fas fa-paper-plane"></i> Me contacter</a>
+      </div>
+      <div class="hero-strip">
+        <div class="hs-item"><i class="fas fa-envelope"></i> inesdraoui55@gmail.com</div>
+        <div class="hs-item"><i class="fas fa-phone"></i> +213 783 962 669</div>
+        <div class="hs-item"><i class="fas fa-map-marker-alt"></i> Tiaret, Algérie</div>
+      </div>
+    </div>
+
+    <!-- Right – terminal card -->
+    <div class="hero-term">
+      <div class="term-bar">
+        <span class="dot dr"></span>
+        <span class="dot dy"></span>
+        <span class="dot dg"></span>
+        <span class="term-ttl">ines.profile.js</span>
+      </div>
+      <div class="term-body">
+        <div class="tl"><span class="kw">const</span> <span class="fn">developer</span> = {</div>
+        <div class="tl i1"><span class="str">name</span>:       <span class="str">"Draoui Ines"</span>,</div>
+        <div class="tl i1"><span class="str">role</span>:       <span class="str">"Full-Stack &amp; Commercial"</span>,</div>
+        <div class="tl i1"><span class="str">location</span>:   <span class="str">"Tiaret 🇩🇿"</span>,</div>
+        <div class="tl i1"><span class="str">education</span>:  <span class="str">"Master Génie Logiciel"</span>,</div>
+        <div class="tl i1"><span class="str">skills</span>: [</div>
+        <div class="tl i2"><span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"PHP"</span>, <span class="str">"SQL"</span>,</div>
+        <div class="tl i2"><span class="str">"Communication"</span>, <span class="str">"Commerce"</span>,</div>
+        <div class="tl i2"><span class="str">"Secourisme"</span></div>
+        <div class="tl i1">],</div>
+        <div class="tl i1"><span class="str">brands</span>:    <span class="nm">11</span>,</div>
+        <div class="tl i1"><span class="str">langues</span>:   <span class="nm">4</span>,</div>
+        <div class="tl i1"><span class="str">available</span>: <span class="rs">true</span> <span class="cm">// hire me! ✨</span></div>
+        <div class="tl">};</div>
+        <div class="tl" style="margin-top:.8rem"><span class="cm">// Ready to build &amp; sell 🚀</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="slbl">about me</div>
+  <h2 class="stitle">Qui suis-<span class="ac">je ?</span></h2>
+  <div class="srule"></div>
+  <div class="ag">
+    <div class="at reveal">
+      <p>
+        Animatrice commerciale avec plus de <strong>deux ans d'expérience</strong> auprès de plusieurs marques
+        et agences publicitaires, j'ai développé un excellent sens du contact, de la communication et de la <em>persuasion</em>.
+      </p>
+      <p>
+        Titulaire d'une <strong>Licence en Ingénierie des Systèmes d'Information et du Logiciel (ISIL)</strong>,
+        je suis actuellement étudiante en <strong>Master 1 Génie Logiciel</strong>. Mon projet de fin d'études
+        porte sur la conception et le développement d'un site <em>e-commerce</em> avec gestion des commandes.
+      </p>
+      <p>
+        Mon profil hybride — <em>commerce &amp; informatique</em> — me permet d'aborder les défis
+        avec polyvalence, rigueur et créativité. Je souhaite évoluer vers un poste de
+        <strong>déléguée commerciale</strong> tout en valorisant mes compétences techniques.
+      </p>
+    </div>
+    <div class="astats reveal">
+      <div class="asc"><div class="asn">2+</div><div class="asl">Ans d'expérience commerciale</div></div>
+      <div class="asc"><div class="asn">11</div><div class="asl">Marques représentées</div></div>
+      <div class="asc"><div class="asn">5</div><div class="asl">Projets informatiques</div></div>
+      <div class="asc"><div class="asn">4</div><div class="asl">Langues maîtrisées</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience">
+  <div class="slbl">work experience</div>
+  <h2 class="stitle">Expériences <span class="ac">Professionnelles</span></h2>
+  <div class="srule"></div>
+  <div class="tmline">
+
+    <!-- Animatrice -->
+    <div class="tli">
+      <div class="tld"><i class="fas fa-bullhorn"></i></div>
+      <div class="tlb">
+        <span class="tlp">Janvier 2024 → En cours</span>
+        <div class="tltitle">Animatrice Commerciale – Plusieurs Marques &amp; Agences Publicitaires</div>
+        <div class="tlorg"><i class="fas fa-map-marker-alt"></i> Tiaret, Algérie</div>
+        <div class="tldesc">
+          Promotion et animation commerciale terrain pour un large portefeuille de marques.
+          Développement des ventes, conseil client, merchandising et représentation en point de vente.
+        </div>
+        <div class="tltags">
+          <span class="tltag">SNAPO</span><span class="tltag">Pril Isis</span>
+          <span class="tltag">Margarine Mani</span><span class="tltag">Cotex</span>
+          <span class="tltag">Margarine SOL</span><span class="tltag">Chocolat CHOCOLATI</span>
+          <span class="tltag">Fromage TIP TOP</span><span class="tltag">OMO</span>
+          <span class="tltag">Signale</span><span class="tltag">JOMBO</span><span class="tltag">YUMI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vendeuse en pharmacie -->
+    <div class="tli">
+      <div class="tld" style="color:var(--neon2);box-shadow:var(--glow2)"><i class="fas fa-pills"></i></div>
+      <div class="tlb" style="border-left:3px solid var(--neon2)">
+        <span class="tlp" style="color:var(--neon2);background:rgba(224,108,117,.1);border-color:rgba(224,108,117,.25)">Durée : 3 mois</span>
+        <div class="tltitle">Vendeuse en Pharmacie</div>
+        <div class="tlorg"><i class="fas fa-map-marker-alt"></i> Tiaret, Algérie</div>
+        <div class="tldesc">
+          Accueil et conseil des clients, vente de produits pharmaceutiques et parapharmaceutiques.
+          Réception des stocks, étiquetage et tenue du rayon officinal.
+        </div>
+        <div class="tltags">
+          <span class="tltag">Conseil client</span>
+          <span class="tltag">Gestion des stocks</span>
+          <span class="tltag">Produits pharmaceutiques</span>
+          <span class="tltag">Vente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAFTAL -->
+    <div class="tli">
+      <div class="tld" style="color:var(--gold);box-shadow:0 0 20px rgba(229,192,123,.3)"><i class="fas fa-industry"></i></div>
+      <div class="tlb">
+        <span class="tlp">2024</span>
+        <div class="tltitle">Stage Pratique – NAFTAL</div>
+        <div class="tlorg"><i class="fas fa-map-marker-alt"></i> Tiaret, Algérie</div>
+        <div class="tldesc">
+          Stage d'immersion professionnelle, observation des processus internes et application des
+          connaissances académiques en milieu industriel réel.
+        </div>
+        <div class="tltags">
+          <span class="tltag">Stage terrain</span><span class="tltag">NAFTAL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secourisme -->
+    <div class="tli">
+      <div class="tld" style="color:var(--green);box-shadow:0 0 20px rgba(152,195,121,.3)"><i class="fas fa-medal"></i></div>
+      <div class="tlb">
+        <span class="tlp" style="color:var(--green);background:rgba(152,195,121,.1);border-color:rgba(152,195,121,.25)">Janvier – Février 2026</span>
+        <div class="tltitle">Diplôme International de Secourisme</div>
+        <div class="tlorg"><i class="fas fa-building"></i> SONATIBA – Protection Civile &amp; Ministère des Affaires Étrangères</div>
+        <div class="tldesc">
+          Formation intensive aux premiers secours. Certification internationale reconnue par les autorités algériennes.
+        </div>
+        <div class="tltags">
+          <span class="tltag">Premiers secours</span>
+          <span class="tltag">Certification internationale</span>
+          <span class="tltag">Protection Civile</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ EDUCATION ══ -->
+<section id="education">
+  <div class="slbl">education</div>
+  <h2 class="stitle">Formation <span class="ac">Académique</span></h2>
+  <div class="srule"></div>
+  <div class="egrid">
+
+    <div class="ecard">
+      <span class="ebadge">En cours</span>
+      <div class="eico"><i class="fas fa-graduation-cap"></i></div>
+      <div class="ep">2025 → En cours</div>
+      <div class="ed">Master 1 – Génie Logiciel</div>
+      <div class="es">Université IBN KHALDOUN TIARET<br>Département d'Informatique</div>
+    </div>
+
+    <div class="ecard">
+      <div class="eico"><i class="fas fa-university"></i></div>
+      <div class="ep">2022 → 2025</div>
+      <div class="ed">Licence ISIL – Ingénierie des Systèmes d'Information et du Logiciel</div>
+      <div class="es">Université IBN KHALDOUN TIARET<br>Département d'Informatique</div>
+    </div>
+
+    <div class="ecard">
+      <div class="eico" style="color:var(--neon2);background:rgba(224,108,117,.1);border-color:rgba(224,108,117,.18)"><i class="fas fa-heartbeat"></i></div>
+      <div class="ep">Janvier – Février 2026</div>
+      <div class="ed">Diplôme International de Secourisme</div>
+      <div class="es">SONATIBA · Protection Civile<br>Ministère des Affaires Étrangères</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects">
+  <div class="slbl">projects</div>
+  <h2 class="stitle">Projets <span class="ac">d'Études</span></h2>
+  <div class="srule"></div>
+  <div class="pgrid">
+
+    <div class="pcard">
+      <div class="pnum">01 // e-commerce</div>
+      <div class="pirow"><div class="pico"><i class="fas fa-shopping-cart"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
+      <div class="ptitle">Site E-commerce</div>
+      <div class="pdesc">Gestion des ventes, retours et stock. Plateforme de vente en ligne complète avec interface admin.</div>
+      <div class="ptech"><span>HTML</span><span>CSS</span><span>PHP</span><span>SQL</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="pnum">02 // restaurant</div>
+      <div class="pirow"><div class="pico"><i class="fas fa-utensils"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
+      <div class="ptitle">Site pour Restaurant</div>
+      <div class="pdesc">Gestion des commandes et menu en ligne pour un établissement de restauration.</div>
+      <div class="ptech"><span>HTML</span><span>CSS</span><span>PHP</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="pnum">03 // testing</div>
+      <div class="pirow"><div class="pico"><i class="fas fa-flask-vial"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
+      <div class="ptitle">Application de Test</div>
+      <div class="pdesc">Vérification formelle des propositions de modules avec validation automatisée.</div>
+      <div class="ptech"><span>Logique formelle</span><span>Tests</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="pnum">04 // dashboard</div>
+      <div class="pirow"><div class="pico"><i class="fas fa-microscope"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
+      <div class="ptitle">Tableau de Bord Labo Médical</div>
+      <div class="pdesc">Dashboard de gestion d'un laboratoire médical avec suivi des analyses et patients.</div>
+      <div class="ptech"><span>HTML</span><span>CSS</span><span>PHP</span><span>SQL</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="pnum">05 // banking</div>
+      <div class="pirow"><div class="pico"><i class="fas fa-landmark"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
+      <div class="ptitle">TP Gestion Bancaire</div>
+      <div class="pdesc">Système de gestion d'une banque avec base de données relationnelle et transactions.</div>
+      <div class="ptech"><span>SQL</span><span>Base de données</span><span>PHP</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section id="skills">
+  <div class="slbl">skills</div>
+  <h2 class="stitle">Compétences <span class="ac">Techniques</span></h2>
+  <div class="srule"></div>
+  <div class="scols">
+
+    <div class="sgroup">
+      <div class="sgtitle"><i class="fas fa-code"></i> Développement Web</div>
+      <div class="sbar">
+        <div class="sbrt"><span class="nm2">HTML / CSS</span><span class="pc">80%</span></div>
+        <div class="btrack"><div class="bfill" data-width="80"></div></div>
+      </div>
+      <div class="sbar">
+        <div class="sbrt"><span class="nm2">PHP</span><span class="pc">65%</span></div>
+        <div class="btrack"><div class="bfill" data-width="65"></div></div>
+      </div>
+      <div class="sbar">
+        <div class="sbrt"><span class="nm2">SQL / Base de données</span><span class="pc">70%</span></div>
+        <div class="btrack"><div class="bfill" data-width="70"></div></div>
+      </div>
+      <div class="sbar">
+        <div class="sbrt"><span class="nm2">Microsoft Office</span><span class="pc">90%</span></div>
+        <div class="btrack"><div class="bfill" data-width="90"></div></div>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <div class="sgtitle"><i class="fas fa-chart-line"></i> Commercial &amp; Vente</div>
+      <div class="sbar">
+        <div class="sbrt"><span class="nm2">Animation Commerciale</span><span class="pc">95%</span></div>
+        <div class="btrack"><div class="bfill r2" data-width="95"></div></div>
+      </div>
+      <div class="sbar">
+        <div class="sbrt"><span class="nm2">Communication Client</span><span class="pc">92%</span></div>
+        <div class="btrack"><div class="bfill r2" data-width="92"></div></div>
+      </div>
+      <div class="sbar">
+        <div class="sbrt"><span class="nm2">Négociation &amp; Persuasion</span><span class="pc">85%</span></div>
+        <div class="btrack"><div class="bfill r2" data-width="85"></div></div>
+      </div>
+      <div class="sbar">
+        <div class="sbrt"><span class="nm2">Organisation d'Événements</span><span class="pc">80%</span></div>
+        <div class="btrack"><div class="bfill r2" data-width="80"></div></div>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <div class="sgtitle"><i class="fas fa-layer-group"></i> Stack &amp; Outils</div>
+      <div class="tchip">
+        <span class="tc"><i class="fab fa-html5"></i> HTML5</span>
+        <span class="tc"><i class="fab fa-css3-alt"></i> CSS3</span>
+        <span class="tc"><i class="fab fa-php"></i> PHP</span>
+        <span class="tc"><i class="fas fa-database"></i> MySQL</span>
+        <span class="tc"><i class="fab fa-js"></i> JavaScript</span>
+        <span class="tc"><i class="fab fa-git-alt"></i> Git</span>
+        <span class="tc"><i class="fas fa-file-excel"></i> Excel</span>
+        <span class="tc"><i class="fas fa-file-powerpoint"></i> PowerPoint</span>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <div class="sgtitle"><i class="fas fa-heart"></i> Soft Skills</div>
+      <div class="sschip">
+        <span class="sc">Travail en équipe</span>
+        <span class="sc">Résolution de problèmes</span>
+        <span class="sc">Organisation &amp; rigueur</span>
+        <span class="sc">Patience</span>
+        <span class="sc">Attitude positive</span>
+        <span class="sc">Communication claire</span>
+        <span class="sc">Dynamisme</span>
+        <span class="sc">Orientée résultats</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ LANGUAGES ══ -->
+<section id="languages">
+  <div class="slbl">languages</div>
+  <h2 class="stitle">Langues <span class="ac">Maîtrisées</span></h2>
+  <div class="srule"></div>
+  <div class="lgrid">
+    <div class="lcard reveal"><div class="lflag">🇩🇿</div><div class="lname">Arabe</div><span class="llvl">C2 – Natif</span></div>
+    <div class="lcard reveal"><div class="lflag">🇫🇷</div><div class="lname">Français</div><span class="llvl">B1 – Intermédiaire</span></div>
+    <div class="lcard reveal"><div class="lflag">🇬🇧</div><div class="lname">Anglais</div><span class="llvl">B1 – Intermédiaire</span></div>
+    <div class="lcard reveal"><div class="lflag">🇩🇪</div><div class="lname">Allemand</div><span class="llvl">A2 – En cours</span></div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="slbl">contact</div>
+  <h2 class="stitle">Me <span class="ac">Contacter</span></h2>
+  <div class="srule"></div>
+  <div class="ci">
+    <p class="reveal" style="color:var(--txt);font-size:.97rem">
+      Disponible pour toute opportunité — développement web, délégation commerciale ou collaboration.
+    </p>
+    <div class="cgrid reveal">
+      <a href="mailto:inesdraoui55@gmail.com" class="ccard">
+        <div class="cico"><i class="fas fa-envelope"></i></div>
+        <div><div class="clbl">// email</div><div class="cval">inesdraoui55@gmail.com</div></div>
+      </a>
+      <a href="tel:+213783962669" class="ccard">
+        <div class="cico"><i class="fas fa-phone"></i></div>
+        <div><div class="clbl">// téléphone</div><div class="cval">+213 783 962 669</div></div>
+      </a>
+      <div class="ccard">
+        <div class="cico"><i class="fas fa-map-marker-alt"></i></div>
+        <div><div class="clbl">// localisation</div><div class="cval">Tiaret, Algérie</div></div>
+      </div>
+      <div class="ccard" style="border-color:rgba(152,195,121,.2)">
+        <div class="cico" style="color:var(--green);background:rgba(152,195,121,.1);border-color:rgba(152,195,121,.2)"><i class="fas fa-circle-check"></i></div>
+        <div><div class="clbl">// statut</div><div class="cval" style="color:var(--green)">Disponible ✓</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2026 <span class="n">Draoui Ines</span> — Built with <span class="r">♥</span> · Tiaret, Algérie</p>
+</footer>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+/* Matrix rain */
+(function(){
+  const cv = document.getElementById('mc');
+  const cx = cv.getContext('2d');
+  const ch = 'アイウエカキクケコ01<>{}[]()=>const let fn return import class extends'.split('');
+  let cols, drops;
+  function resize(){
+    cv.width  = window.innerWidth;
+    cv.height = window.innerHeight;
+    cols  = Math.floor(cv.width/20);
+    drops = Array(cols).fill(1);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  setInterval(()=>{
+    cx.fillStyle='rgba(8,11,20,0.05)';
+    cx.fillRect(0,0,cv.width,cv.height);
+    cx.fillStyle='#c678dd';
+    cx.font='13px Fira Code,monospace';
+    drops.forEach((y,i)=>{
+      const c=ch[Math.floor(Math.random()*ch.length)];
+      cx.fillText(c,i*20,y*20);
+      if(y*20>cv.height&&Math.random()>.975) drops[i]=0;
+      drops[i]++;
+    });
+  },65);
+})();
+
+/* Typewriter */
+(function(){
+  const el=document.getElementById('tw');
+  const roles=[
+    'Web Developer (PHP/SQL)',
+    'Animatrice Commerciale',
+    'Vendeuse en Pharmacie',
+    'Étudiante Master Génie Logiciel',
+    'Certifiée Secourisme'
+  ];
+  let ri=0,ci=0,del=false;
+  function tick(){
+    const w=roles[ri];
+    el.textContent=del?w.slice(0,ci--):w.slice(0,ci++);
+    if(!del&&ci>w.length){del=true;setTimeout(tick,1500);return;}
+    if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;}
+    setTimeout(tick,del?40:80);
+  }
+  tick();
+})();
+
+/* Mobile nav */
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+/* Intersection Observer */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('visible');
+    e.target.querySelectorAll('.bfill').forEach(b=>{ b.style.width=b.dataset.width+'%'; });
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal,.tli,.ecard,.pcard,.sgroup').forEach(el=>io.observe(el));
+
+/* Active nav */
+const secs=document.querySelectorAll('section[id]');
+const nas =document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-80) cur=s.id; });
+  nas.forEach(a=>{ a.style.color=a.getAttribute('href')==='#'+cur?'var(--neon)':''; });
+},{passive:true});
+</script>
+</body>
+</html>
