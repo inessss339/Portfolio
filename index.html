@@ -3,981 +3,1044 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Draoui Ines – Dev &amp; Commercial</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <title>Draoui Ines – Développement web et commerce</title>
+  <meta name="description" content="Portfolio de Draoui Ines : étudiante en Master 2 Génie Logiciel, développeuse web et superviseure commerciale en Algérie." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Gabarito:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* ══════════════════════════ TOKENS ══════════════════════════ */
+    /* ───────── Tokens ───────── */
     :root {
-      --bg:    #080b14;
-      --bg2:   #0d1120;
-      --bg3:   #111828;
-      --neon:  #c678dd;
-      --neon2: #e06c75;
-      --cyan:  #56b6c2;
-      --green: #98c379;
-      --gold:  #e5c07b;
-      --txt:   #abb2bf;
-      --hi:    #ffffff;
-      --bdr:   rgba(198,120,221,.18);
-      --glow:  0 0 28px rgba(198,120,221,.32);
-      --glow2: 0 0 28px rgba(224,108,117,.32);
-      --grad:  linear-gradient(135deg,#c678dd,#e06c75);
-      --grad2: linear-gradient(135deg,#e06c75,#e5c07b);
-      --card:  rgba(13,17,32,.8);
+      --night:   #080b14;   /* fond */
+      --panel:   #130f25;   /* surfaces */
+      --neon:    #c678dd;   /* accent principal */
+      --coral:   #e06c75;
+      --gold:    #e5c07b;
+      --violet:  #7446b4;   /* informatique */
+      --deep:    #43277a;
+      --lilac:   #c9a7ee;
+      --berry:   #bd3568;   /* commerce */
+      --saffron: #e5c07b;
+      --rose:    #f0a3b8;
+      --ink:     #170b26;   /* texte sur couleurs claires */
+      --hi:      #ffffff;
+      --text:    #bdb6cf;
+      --line:    rgba(198, 120, 221, .22);
+      --grad:    linear-gradient(100deg, #c678dd, #e06c75 55%, #e5c07b);
+      --ease:    cubic-bezier(.2, .85, .3, 1);
+      --display: 'Gabarito', 'Alexandria', 'Trebuchet MS', sans-serif;
+      --body:    'Instrument Sans', 'Alexandria', 'Segoe UI', sans-serif;
+      --wrap:    1140px;
     }
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; color-scheme: dark; scrollbar-color: var(--violet) var(--night); }
     body {
-      font-family: 'Space Grotesk', sans-serif;
-      background: var(--bg);
-      color: var(--txt);
-      line-height: 1.7;
-      overflow-x: hidden;
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--night);
     }
-    ::-webkit-scrollbar { width:5px; }
-    ::-webkit-scrollbar-track { background: var(--bg2); }
-    ::-webkit-scrollbar-thumb { background: var(--neon); border-radius:3px; }
+    a { color: inherit; }
+    ul { list-style: none; }
+    svg { display: block; flex-shrink: 0; }
+    ::selection { background: var(--neon); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
-    /* ══ MATRIX CANVAS ══ */
-    #mc { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.07; }
+    .wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+    .band { padding-block: 112px; position: relative; }
+    .tint { background: rgba(19, 15, 37, .82); }
 
-    /* ══ NAV ══ */
-    nav {
-      position:fixed; top:0; width:100%; z-index:999;
-      background: rgba(8,11,20,.88);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--bdr);
-      display:flex; align-items:center; justify-content:space-between;
-      padding: 0 6%; height:62px;
-    }
-    .nl { font-family:'Fira Code',monospace; font-size:1rem; color:var(--neon); letter-spacing:1px; }
-    .nl .bk { animation:blink 1.1s step-end infinite; }
-    @keyframes blink { 50%{opacity:0} }
-    .nav-links { display:flex; gap:2rem; list-style:none; }
-    .nav-links a {
-      font-family:'Fira Code',monospace;
-      color:var(--txt); text-decoration:none;
-      font-size:.8rem; letter-spacing:.4px;
-      transition:color .2s;
-      position:relative;
-    }
-    .nav-links a::before { content:'❯ '; color:var(--neon); opacity:0; transition:opacity .2s; }
-    .nav-links a:hover::before { opacity:1; }
-    .nav-links a:hover { color:var(--hi); }
-    .hb { display:none; flex-direction:column; gap:5px; cursor:pointer; }
-    .hb span { width:26px; height:2px; background:var(--neon); border-radius:2px; transition:.3s; }
+    h1, h2, h3 { font-family: var(--display); color: var(--hi); line-height: 1.1; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -.015em; margin-bottom: 48px; }
+    h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
 
-    /* ══ HERO ══ */
-    #hero {
-      min-height:100vh;
-      display:flex; align-items:center; justify-content:center;
-      padding:100px 6% 70px;
-      position:relative; overflow:hidden;
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 50px; padding: 0 24px;
+      font-family: var(--body); font-size: 1rem; font-weight: 600;
+      text-decoration: none; border-radius: 10px;
+      border: 1.5px solid var(--neon); color: var(--hi);
+      transition: background-color .2s, color .2s, box-shadow .2s, transform .2s var(--ease);
     }
-    #hero::before {
-      content:'';
-      position:absolute; inset:0;
-      background-image:
-        linear-gradient(rgba(198,120,221,.055) 1px, transparent 1px),
-        linear-gradient(90deg,rgba(198,120,221,.055) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-    #hero::after {
-      content:'';
-      position:absolute; top:50%; left:50%;
-      transform:translate(-50%,-50%);
-      width:800px; height:800px; border-radius:50%;
-      background: radial-gradient(circle, rgba(198,120,221,.1) 0%, transparent 70%);
-      pointer-events:none;
-    }
-    .hero-inner {
-      position:relative; z-index:1;
-      display:grid; grid-template-columns:1fr 1fr;
-      gap:4rem; align-items:center; max-width:1100px; margin:0 auto;
+    .btn:hover { background: rgba(198, 120, 221, .18); box-shadow: 0 0 28px rgba(198, 120, 221, .35); }
+    .btn:active { transform: scale(.97); }
+    .btn.solid { background: var(--neon); color: var(--ink); }
+    .btn.solid:hover { background: #dc9bee; box-shadow: 0 0 40px rgba(198, 120, 221, .6); }
+
+    /* ───────── Décor ───────── */
+    #rain { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: .13; pointer-events: none; }
+    .progress {
+      position: fixed; inset: 0 0 auto; height: 3px; z-index: 20;
+      background: var(--grad); transform: scaleX(0); transform-origin: left;
     }
 
-    /* hero left */
-    .hero-prompt {
-      font-family:'Fira Code',monospace;
-      font-size:.85rem; color:var(--green);
-      margin-bottom:1rem;
-      display:flex; align-items:center; gap:.5rem;
+    /* ───────── Navigation ───────── */
+    .top {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8, 11, 20, .86); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-    .hero-prompt .ps { color:var(--neon); }
-    .hero-name {
-      font-family:'Space Grotesk',sans-serif;
-      font-size:clamp(2.4rem,5vw,3.9rem);
-      font-weight:700; color:var(--hi);
-      line-height:1.1; margin-bottom:.5rem;
+    .top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+    .brand {
+      font-family: var(--display); font-weight: 700; font-size: 1.25rem;
+      color: var(--hi); text-decoration: none; margin-inline-end: auto; white-space: nowrap;
     }
-    .hero-name .ac { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .hero-role {
-      font-family:'Fira Code',monospace;
-      font-size:clamp(.88rem,2vw,1.1rem);
-      color:var(--gold); margin-bottom:1.6rem; min-height:1.6em;
+    .links { display: flex; gap: 26px; }
+    .links a {
+      display: block; text-decoration: none; font-weight: 500; font-size: .98rem; padding: 8px 0;
+      background: linear-gradient(var(--neon), var(--neon)) left bottom / 0 2px no-repeat;
+      transition: background-size .3s var(--ease), color .2s;
     }
-    .hero-role .cur {
-      display:inline-block; width:9px; height:1em;
-      background:var(--gold); vertical-align:text-bottom;
-      animation:blink 1s step-end infinite;
-    }
-    .hero-desc { color:var(--txt); font-size:.96rem; line-height:1.85; max-width:480px; margin-bottom:2rem; }
-    .hero-badges { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2rem; }
-    .badge {
-      display:inline-flex; align-items:center; gap:.4rem;
-      padding:.3rem .85rem; border-radius:30px;
-      font-size:.77rem; font-weight:500;
-      border:1px solid var(--bdr);
-      background:rgba(198,120,221,.07);
-      color:var(--neon);
-      transition:all .2s;
-    }
-    .badge:hover { background:rgba(198,120,221,.18); transform:translateY(-2px); box-shadow:var(--glow); }
-    .badge.r { color:var(--neon2); border-color:rgba(224,108,117,.25); background:rgba(224,108,117,.07); }
-    .badge.c { color:var(--cyan);  border-color:rgba(86,182,194,.25);  background:rgba(86,182,194,.07); }
-    .badge.g { color:var(--gold);  border-color:rgba(229,192,123,.25); background:rgba(229,192,123,.07); }
-    .hero-btns { display:flex; flex-wrap:wrap; gap:1rem; }
-    .btn-neon {
-      display:inline-flex; align-items:center; gap:.55rem;
-      padding:.72rem 1.9rem; border-radius:10px;
-      font-size:.9rem; font-weight:600;
-      background:var(--grad); color:#fff; border:none;
-      text-decoration:none;
-      box-shadow:0 0 22px rgba(198,120,221,.4);
-      transition:transform .2s, box-shadow .2s;
-    }
-    .btn-neon:hover { transform:translateY(-3px); box-shadow:0 0 42px rgba(198,120,221,.6); }
-    .btn-ghost {
-      display:inline-flex; align-items:center; gap:.55rem;
-      padding:.72rem 1.9rem; border-radius:10px;
-      font-size:.9rem; font-weight:600;
-      background:transparent; color:var(--neon);
-      border:1px solid var(--neon); text-decoration:none;
-      transition:all .2s;
-    }
-    .btn-ghost:hover { background:rgba(198,120,221,.1); transform:translateY(-3px); }
-    .hero-strip {
-      display:flex; flex-wrap:wrap; gap:1.5rem;
-      margin-top:2rem; padding-top:1.5rem;
-      border-top:1px solid var(--bdr);
-    }
-    .hs-item { display:flex; align-items:center; gap:.5rem; font-size:.82rem; color:var(--txt); }
-    .hs-item i { color:var(--neon); width:14px; }
+    .links a:hover, .links a[aria-current] { color: var(--hi); background-size: 100% 2px; }
+    .top .btn { min-height: 42px; padding: 0 16px; font-size: .95rem; }
+    .menu { display: none; }
 
-    /* hero right – terminal */
-    .hero-term {
-      background:var(--bg3);
-      border:1px solid var(--bdr);
-      border-radius:18px; overflow:hidden;
-      box-shadow:var(--glow), inset 0 0 80px rgba(198,120,221,.03);
-      animation:float 6s ease-in-out infinite;
+    .lang { display: flex; border: 1.5px solid var(--line); border-radius: 10px; padding: 3px; }
+    .lang button {
+      min-width: 40px; min-height: 34px; padding: 0 9px; cursor: pointer;
+      font: 600 .88rem var(--body); color: var(--text); background: none; border: 0; border-radius: 7px;
+      transition: background-color .2s, color .2s;
     }
-    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
-    .term-bar {
-      background:rgba(255,255,255,.04);
-      padding:.75rem 1.1rem;
-      display:flex; align-items:center; gap:.5rem;
-      border-bottom:1px solid var(--bdr);
-    }
-    .dot { width:12px; height:12px; border-radius:50%; }
-    .dr{background:#ff5f57} .dy{background:#febc2e} .dg{background:#28c840}
-    .term-ttl { margin:0 auto; font-family:'Fira Code',monospace; font-size:.72rem; color:var(--txt); }
-    .term-body { padding:1.4rem 1.7rem; }
-    .tl  { font-family:'Fira Code',monospace; font-size:.82rem; line-height:2.1; }
-    .kw  { color:var(--neon); }
-    .fn  { color:#61afef; }
-    .str { color:var(--green); }
-    .nm  { color:var(--gold); }
-    .cm  { color:#5c6370; font-style:italic; }
-    .rs  { color:var(--neon2); }
-    .i1  { padding-left:1.6rem; }
-    .i2  { padding-left:3.2rem; }
+    .lang button:hover { color: var(--hi); }
+    .lang button[aria-pressed="true"] { background: var(--neon); color: var(--ink); }
 
-    /* ══ SECTION COMMONS ══ */
-    section { padding:100px 6%; position:relative; }
-    .slbl {
-      font-family:'Fira Code',monospace;
-      font-size:.75rem; color:var(--neon);
-      letter-spacing:2px; text-transform:uppercase;
-      margin-bottom:.55rem;
-      display:flex; align-items:center; gap:.5rem;
+    /* ───────── Accueil ───────── */
+    .hero { position: relative; overflow: hidden; }
+    .hero::before {   /* grille violette du thème d'origine */
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(rgba(198, 120, 221, .08) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(198, 120, 221, .08) 1px, transparent 1px) 0 0 / 60px 60px;
+      -webkit-mask-image: radial-gradient(ellipse at 60% 45%, #000 20%, transparent 75%);
+              mask-image: radial-gradient(ellipse at 60% 45%, #000 20%, transparent 75%);
     }
-    .slbl::before { content:'// '; color:rgba(171,178,191,.35); }
-    .stitle {
-      font-family:'Space Grotesk',sans-serif;
-      font-size:clamp(1.8rem,3.5vw,2.45rem);
-      font-weight:700; color:var(--hi);
-      margin-bottom:.6rem;
+    .hero::after {    /* halo derrière le rayon */
+      content: ''; position: absolute; top: 50%; inset-inline-end: -8%; width: 900px; height: 900px; margin-top: -450px;
+      background: radial-gradient(circle, rgba(150, 70, 200, .36), transparent 66%);
+      animation: breathe 9s ease-in-out infinite alternate; pointer-events: none;
     }
-    .stitle .ac { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .srule { width:48px; height:3px; border-radius:2px; background:var(--grad); margin-bottom:3.5rem; }
+    @keyframes breathe { from { transform: scale(.88); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
+    .hero .wrap {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.02fr 1fr; gap: 64px; align-items: center;
+      min-height: min(760px, calc(100vh - 68px)); padding-block: 64px 80px;
+    }
+    h1 {
+      font-size: clamp(3.4rem, 8vw, 6.2rem); font-weight: 800; letter-spacing: -.035em; line-height: 1;
+      padding-bottom: .06em;
+      background: linear-gradient(100deg, #fff 0 30%, #c678dd 45%, #e06c75 55%, #fff 70% 100%) 100% 0 / 320% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shine 2.6s .3s var(--ease) both;
+    }
+    @keyframes shine { from { background-position: 100% 0; } to { background-position: 38% 0; } }
+    .roles { margin-top: 22px; font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.45; color: var(--hi); }
+    .roles li { display: flex; align-items: center; gap: 12px; animation: up .6s calc(.35s + var(--n, 0) * .1s) var(--ease) backwards; }
+    .roles li::before { content: ''; width: 12px; height: 18px; border-radius: 3px 3px 1px 1px; background: var(--c); box-shadow: 0 0 14px var(--c); }
+    .intro { max-width: 52ch; margin-top: 22px; animation: up .6s .8s var(--ease) backwards; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; animation: up .6s .95s var(--ease) backwards; }
+    @keyframes up { from { opacity: 0; transform: translateY(26px); } }
 
-    /* ══ ABOUT ══ */
-    #about { background:var(--bg2); }
-    .ag {
-      display:grid; grid-template-columns:1.1fr 1fr;
-      gap:4rem; align-items:start; max-width:1100px; margin:0 auto;
+    /* Le rayon : ses compétences rangées comme un linéaire de magasin */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .filters button {
+      font: 600 .95rem var(--body); color: var(--hi);
+      background: rgba(8, 11, 20, .5); border: 1.5px solid var(--line); border-radius: 8px;
+      min-height: 44px; padding: 0 16px; cursor: pointer; transition: border-color .2s, background-color .2s;
     }
-    .at p { color:var(--txt); line-height:1.9; margin-bottom:1rem; font-size:.97rem; }
-    .at strong { color:var(--hi); }
-    .at em { color:var(--neon); font-style:normal; }
-    .astats { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
-    .asc {
-      background:var(--card);
-      border:1px solid var(--bdr);
-      border-radius:14px; padding:1.5rem 1.2rem;
-      text-align:center; backdrop-filter:blur(12px);
-      position:relative; overflow:hidden;
-      transition:transform .25s, box-shadow .25s;
+    .filters button:hover { border-color: var(--neon); }
+    .filters button[aria-pressed="true"] { background: var(--neon); border-color: var(--neon); color: var(--ink); }
+    .unit { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out; }
+    .shelf {
+      display: flex; align-items: flex-end; gap: 7px;
+      height: 158px; padding-inline: 12px; position: relative;
     }
-    .asc::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--grad); }
-    .asc:hover { transform:translateY(-5px); box-shadow:var(--glow); }
-    .asn {
-      font-size:2.4rem; font-weight:700;
-      background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    .shelf::after {   /* tablette lumineuse */
+      content: ''; position: absolute; inset: 100% 0 auto; height: 8px; border-radius: 2px;
+      background: var(--grad); box-shadow: 0 6px 30px rgba(198, 120, 221, .55);
+      transform-origin: left; animation: draw .8s var(--ease) backwards;
     }
-    .asl { font-size:.78rem; color:var(--txt); margin-top:.3rem; }
+    .shelf + .shelf { margin-top: 26px; }
+    @keyframes draw { from { transform: scaleX(0); } }
+    .pack {
+      flex: var(--w, 1) 1 0; min-width: 0; height: var(--h, 100px);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 8px 6px;
+      font-family: var(--display); font-weight: 700; font-size: 1.02rem; line-height: 1.12;
+      background: var(--bg); color: var(--fg, #fff);
+      border-radius: 5px 5px 0 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+      transition: opacity .35s, transform .35s var(--ease), box-shadow .35s;
+      animation: place .75s calc(.5s + var(--i) * 70ms) cubic-bezier(.3, 1.45, .5, 1) backwards;
+    }
+    .pack.tall { writing-mode: vertical-rl; }
+    .pack.round { border-radius: 26px 26px 0 0; padding-inline: 14px; }
+    .pack.cap { border-top: 14px solid var(--gold); }
+    .pack:hover { transform: translateY(-9px); box-shadow: 0 14px 34px rgba(198, 120, 221, .5); }
+    .pack.off { opacity: .16; transform: scaleY(.9); transform-origin: bottom; box-shadow: none; }
+    @keyframes place { from { opacity: 0; transform: translateY(-70px) rotate(-5deg); } }
 
-    /* ══ EXPERIENCE ══ */
-    #experience { background:var(--bg); }
-    .tmline { max-width:860px; margin:0 auto; position:relative; }
-    .tmline::before {
-      content:''; position:absolute; left:23px; top:0; bottom:0;
-      width:1px;
-      background:linear-gradient(to bottom,var(--neon),var(--neon2),transparent);
-    }
-    .tli {
-      display:flex; gap:2rem; margin-bottom:2.5rem;
-      opacity:0; transform:translateX(-30px);
-      transition:opacity .7s, transform .7s;
-    }
-    .tli.visible { opacity:1; transform:translateX(0); }
-    .tld {
-      flex-shrink:0; width:48px; height:48px; border-radius:12px;
-      background:var(--card); border:1px solid var(--bdr);
-      display:flex; align-items:center; justify-content:center;
-      color:var(--neon); font-size:1.1rem;
-      box-shadow:var(--glow); z-index:1;
-    }
-    .tlb {
-      background:var(--card); border:1px solid var(--bdr);
-      border-radius:14px; padding:1.5rem 1.8rem 1.4rem;
-      flex:1; backdrop-filter:blur(12px);
-      transition:border-color .25s, box-shadow .25s, transform .25s;
-    }
-    .tlb:hover { border-color:rgba(198,120,221,.45); box-shadow:var(--glow); transform:translateX(5px); }
-    .tlp {
-      font-family:'Fira Code',monospace; font-size:.72rem;
-      color:var(--neon); letter-spacing:.5px; margin-bottom:.6rem;
-      display:inline-block;
-      background:rgba(198,120,221,.1); border:1px solid rgba(198,120,221,.2);
-      padding:.15rem .75rem; border-radius:20px;
-    }
-    .tltitle { font-size:1.05rem; font-weight:600; color:var(--hi); margin-bottom:.3rem; }
-    .tlorg { font-size:.85rem; color:var(--txt); margin-bottom:.7rem; }
-    .tlorg i { color:var(--neon2); margin-right:.3rem; }
-    .tldesc { font-size:.9rem; color:var(--txt); line-height:1.75; }
-    .tltags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.9rem; }
-    .tltag {
-      font-family:'Fira Code',monospace; font-size:.7rem;
-      background:rgba(86,182,194,.1); color:var(--cyan);
-      border:1px solid rgba(86,182,194,.22);
-      border-radius:6px; padding:.18rem .65rem;
-    }
+    /* ───────── À propos ───────── */
+    .about { display: grid; grid-template-columns: 1.35fr 1fr; gap: 80px; align-items: start; }
+    .about h2 { margin-bottom: 28px; }
+    .about p { max-width: 64ch; }
+    .about p + p { margin-top: 18px; }
+    .about strong { color: var(--hi); font-weight: 600; }
+    .facts div { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 16px; padding-block: 15px; border-bottom: 1px solid var(--line); }
+    .facts div:last-child { border: 0; }
+    .facts dt { order: 2; }
+    .facts dd { font-family: var(--display); font-weight: 700; font-size: 2.7rem; line-height: 1; color: var(--neon); font-variant-numeric: tabular-nums; }
 
-    /* ══ EDUCATION ══ */
-    #education { background:var(--bg2); }
-    .egrid {
-      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:1.5rem; max-width:1000px; margin:0 auto;
+    /* ───────── Parcours : ligne de temps qui se trace au défilement ───────── */
+    .entry { position: relative; display: grid; grid-template-columns: 190px 1fr; gap: 84px; padding-block: 30px; }
+    .entry::before {
+      content: ''; position: absolute; inset-inline-start: 231px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(var(--neon), var(--coral)); transform-origin: top;
     }
-    .ecard {
-      background:var(--card); border:1px solid var(--bdr);
-      border-radius:16px; padding:2rem 1.8rem;
-      backdrop-filter:blur(12px);
-      position:relative; overflow:hidden;
-      opacity:0; transform:translateY(30px);
-      transition:opacity .7s, transform .7s, border-color .25s, box-shadow .25s;
+    .entry::after {
+      content: ''; position: absolute; inset-inline-start: 224px; top: 37px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--night); border: 3px solid var(--neon); box-shadow: 0 0 18px var(--neon);
     }
-    .ecard.visible { opacity:1; transform:translateY(0); }
-    .ecard:hover { border-color:rgba(198,120,221,.45); box-shadow:var(--glow); }
-    .ecard::after {
-      content:''; position:absolute; top:-40px; right:-40px;
-      width:120px; height:120px; border-radius:50%;
-      background:radial-gradient(circle,rgba(198,120,221,.1) 0%,transparent 70%);
+    .when { font-weight: 600; color: var(--gold); }
+    .where { margin-top: 4px; font-weight: 500; color: var(--lilac); }
+    .entry p.desc { margin-top: 12px; max-width: 68ch; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tags li {
+      background: rgba(198, 120, 221, .13); color: #ecdcf7; font-size: .94rem; font-weight: 500; line-height: 1.3;
+      padding: 6px 12px; border-radius: 6px; transition: background-color .2s, color .2s;
     }
-    .eico {
-      width:50px; height:50px; border-radius:12px;
-      background:rgba(198,120,221,.1); border:1px solid var(--bdr);
-      display:flex; align-items:center; justify-content:center;
-      font-size:1.25rem; color:var(--neon); margin-bottom:1.2rem;
-    }
-    .ep { font-family:'Fira Code',monospace; font-size:.72rem; color:var(--neon2); margin-bottom:.5rem; }
-    .ed { font-size:1rem; font-weight:700; color:var(--hi); margin-bottom:.4rem; }
-    .es { font-size:.85rem; color:var(--txt); line-height:1.6; }
-    .ebadge {
-      position:absolute; top:1.2rem; right:1.2rem;
-      font-family:'Fira Code',monospace; font-size:.65rem;
-      background:rgba(152,195,121,.15); color:var(--green);
-      border:1px solid rgba(152,195,121,.3);
-      border-radius:20px; padding:.15rem .65rem;
-    }
+    .tags li:hover { background: var(--neon); color: var(--ink); }
 
-    /* ══ PROJECTS ══ */
-    #projects { background:var(--bg); }
-    .pgrid {
-      display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-      gap:1.5rem; max-width:1100px; margin:0 auto;
+    /* ───────── Projets ───────── */
+    .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 48px; }
+    .head h2 { margin: 0; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; perspective: 1400px; }
+    .project {
+      position: relative; overflow: hidden; isolation: isolate;
+      display: flex; flex-direction: column; min-height: 232px; padding: 34px;
+      background: #0e0b1c; border: 1px solid var(--line); border-top: 5px solid var(--c);
+      border-radius: 6px 6px 14px 14px; transition: border-color .3s;
     }
-    .pcard {
-      background:var(--card); border:1px solid var(--bdr);
-      border-radius:16px; padding:1.8rem;
-      backdrop-filter:blur(12px);
-      position:relative; overflow:hidden;
-      opacity:0; transform:translateY(30px);
-      transition:opacity .7s, transform .7s, border-color .25s, box-shadow .25s;
+    .project::before { /* lumière qui suit le curseur */
+      content: ''; position: absolute; inset: 0; z-index: -1; opacity: .13;
+      background: radial-gradient(420px circle at var(--mx, 85%) var(--my, 0%), var(--c), transparent 72%);
+      transition: opacity .35s;
     }
-    .pcard.visible { opacity:1; transform:translateY(0); }
-    .pcard:hover { border-color:rgba(224,108,117,.45); box-shadow:var(--glow2); }
-    .pnum { font-family:'Fira Code',monospace; font-size:.68rem; color:var(--neon); opacity:.4; margin-bottom:.9rem; }
-    .pirow { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
-    .pico {
-      width:50px; height:50px; border-radius:12px;
-      background:rgba(224,108,117,.1); border:1px solid rgba(224,108,117,.18);
-      display:flex; align-items:center; justify-content:center;
-      font-size:1.25rem; color:var(--neon2);
-    }
-    .parr {
-      width:30px; height:30px; border-radius:8px; border:1px solid var(--bdr);
-      display:flex; align-items:center; justify-content:center;
-      color:var(--txt); font-size:.8rem; transition:all .2s;
-    }
-    .pcard:hover .parr { color:var(--neon2); border-color:rgba(224,108,117,.4); }
-    .ptitle { font-size:1rem; font-weight:700; color:var(--hi); margin-bottom:.5rem; }
-    .pdesc  { font-size:.87rem; color:var(--txt); line-height:1.7; }
-    .ptech  { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
-    .ptech span {
-      font-family:'Fira Code',monospace; font-size:.7rem;
-      background:rgba(229,192,123,.1); color:var(--gold);
-      border:1px solid rgba(229,192,123,.22);
-      border-radius:6px; padding:.18rem .65rem;
-    }
+    .project:hover { border-color: var(--c); }
+    .project:hover::before { opacity: .36; }
+    .project h3 { font-size: 1.75rem; }
+    .project p { margin-top: 12px; max-width: 46ch; }
+    .project .tech { margin-top: auto; padding-top: 26px; font-weight: 600; color: var(--c); }
 
-    /* ══ SKILLS ══ */
-    #skills { background:var(--bg2); }
-    .scols {
-      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:2.5rem; max-width:1100px; margin:0 auto;
+    /* ───────── Compétences ───────── */
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+    .skills h3 { position: relative; padding-bottom: 22px; margin-bottom: 14px; }
+    .skills h3::after {
+      content: ''; position: absolute; inset: auto 0 0; height: 7px; border-radius: 2px;
+      background: var(--c); box-shadow: 0 4px 22px var(--c); transform-origin: left;
     }
-    .sgroup { opacity:0; transform:translateY(24px); transition:opacity .7s, transform .7s; }
-    .sgroup.visible { opacity:1; transform:translateY(0); }
-    .sgtitle {
-      font-family:'Fira Code',monospace; font-size:.88rem; color:var(--neon);
-      margin-bottom:1.4rem;
-      display:flex; align-items:center; gap:.6rem;
-    }
-    .sgtitle i { color:var(--gold); }
-    .sbar { margin-bottom:1.2rem; }
-    .sbrt { display:flex; justify-content:space-between; font-size:.83rem; margin-bottom:.45rem; }
-    .sbrt .nm2 { color:var(--txt); font-weight:500; }
-    .sbrt .pc  { font-family:'Fira Code',monospace; color:var(--neon); }
-    .btrack { height:6px; background:rgba(255,255,255,.06); border-radius:10px; overflow:hidden; }
-    .bfill {
-      height:100%; width:0; border-radius:10px;
-      background:var(--grad);
-      box-shadow:0 0 8px rgba(198,120,221,.5);
-      transition:width 1.4s cubic-bezier(.4,0,.2,1);
-    }
-    .bfill.r2 { background:var(--grad2); box-shadow:0 0 8px rgba(224,108,117,.5); }
-    .tchip {
-      display:flex; flex-wrap:wrap; gap:.55rem;
-    }
-    .tc {
-      display:flex; align-items:center; gap:.45rem;
-      padding:.4rem 1rem; border-radius:8px;
-      font-family:'Fira Code',monospace; font-size:.78rem;
-      border:1px solid var(--bdr); background:rgba(255,255,255,.025);
-      color:var(--txt); transition:all .2s;
-    }
-    .tc:hover { border-color:var(--neon); color:var(--neon); background:rgba(198,120,221,.08); transform:scale(1.05); }
-    .sschip {
-      display:flex; flex-wrap:wrap; gap:.55rem;
-    }
-    .sc {
-      font-size:.8rem;
-      background:rgba(198,120,221,.07); color:var(--neon);
-      border:1px solid rgba(198,120,221,.2); border-radius:8px;
-      padding:.4rem 1rem; transition:all .2s;
-    }
-    .sc:hover {
-      background:rgba(198,120,221,.2);
-      transform:translateY(-2px); box-shadow:0 0 12px rgba(198,120,221,.3);
-    }
+    .skills li { padding-block: 7px; font-weight: 500; color: #e4dcf0; line-height: 1.4; }
 
-    /* ══ LANGUAGES ══ */
-    #languages { background:var(--bg); }
-    .lgrid {
-      display:flex; flex-wrap:wrap; gap:1.2rem;
-      justify-content:center; max-width:900px; margin:0 auto;
-    }
-    .lcard {
-      background:var(--card); border:1px solid var(--bdr);
-      border-radius:16px; padding:1.8rem 2rem;
-      text-align:center; min-width:160px; flex:1;
-      backdrop-filter:blur(12px);
-      position:relative; overflow:hidden;
-      transition:all .25s;
-    }
-    .lcard::before {
-      content:''; position:absolute; bottom:0; left:0; right:0;
-      height:2px; background:var(--grad); transform:scaleX(0); transition:transform .25s;
-    }
-    .lcard:hover::before { transform:scaleX(1); }
-    .lcard:hover { border-color:rgba(198,120,221,.4); box-shadow:var(--glow); transform:translateY(-5px); }
-    .lflag { font-size:2.2rem; margin-bottom:.6rem; }
-    .lname { font-weight:700; font-size:1rem; color:var(--hi); }
-    .llvl {
-      display:inline-block; margin-top:.5rem;
-      font-family:'Fira Code',monospace; font-size:.7rem;
-      color:var(--neon); background:rgba(198,120,221,.1);
-      border:1px solid rgba(198,120,221,.2);
-      border-radius:20px; padding:.18rem .75rem;
-    }
+    /* ───────── Langues ───────── */
+    .langs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+    .langs p { margin-top: 4px; }
+    .scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 16px; }
+    .scale i { height: 28px; border-radius: 3px 3px 0 0; background: rgba(198, 120, 221, .14); }
+    .scale i.on { background: var(--neon); box-shadow: 0 0 14px rgba(198, 120, 221, .4); transform-origin: bottom; }
 
-    /* ══ CONTACT ══ */
-    #contact { background:var(--bg2); }
-    .ci { max-width:800px; margin:0 auto; }
-    .cgrid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2rem; }
-    .ccard {
-      display:flex; align-items:center; gap:1rem;
-      background:var(--card); border:1px solid var(--bdr);
-      border-radius:14px; padding:1.4rem 1.6rem;
-      text-decoration:none; color:var(--txt);
-      backdrop-filter:blur(12px);
-      transition:all .25s;
-    }
-    .ccard:hover { border-color:rgba(198,120,221,.5); box-shadow:var(--glow); transform:translateY(-4px); }
-    .cico {
-      width:46px; height:46px; border-radius:12px;
-      background:rgba(198,120,221,.1); border:1px solid rgba(198,120,221,.2);
-      display:flex; align-items:center; justify-content:center;
-      font-size:1.2rem; color:var(--neon); flex-shrink:0;
-    }
-    .clbl { font-family:'Fira Code',monospace; font-size:.7rem; color:var(--txt); margin-bottom:.15rem; }
-    .cval { font-size:.92rem; font-weight:600; color:var(--hi); }
+    /* ───────── Contact ───────── */
+    .contact { background: radial-gradient(ellipse at 80% 110%, rgba(116, 70, 180, .55), transparent 62%); }
+    .contact h2 { margin-bottom: 18px; }
+    .contact .lead { max-width: 56ch; font-size: 1.15rem; }
+    .contact dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; margin-top: 48px; }
+    .contact dl div { padding-block: 22px; border-top: 1px solid var(--line); }
+    .contact dd { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--hi); overflow-wrap: anywhere; }
+    .contact dd a { text-decoration-color: var(--neon); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color .2s; }
+    .contact dd a:hover { color: var(--neon); }
+    .contact .btn { margin-top: 32px; }
+    footer { border-top: 1px solid var(--line); padding-block: 26px; font-size: .95rem; background: var(--night); }
 
-    /* ══ FOOTER ══ */
-    footer {
-      background:var(--bg);
-      border-top:1px solid var(--bdr);
-      text-align:center; padding:1.8rem 6%;
-      font-family:'Fira Code',monospace;
-      font-size:.78rem; color:var(--txt);
-    }
-    footer .n { color:var(--neon); }
-    footer .r { color:var(--neon2); }
+    /* ───────── Apparition au défilement (seulement si JavaScript est actif) ───────── */
+    .js .r:not(.in, .entry), .js .entry.r:not(.in) > * { opacity: 0; }
+    .js .r.in:not(.entry), .js .entry.in > * { animation: up .7s calc(var(--n, 0) * .09s) var(--ease) backwards; }
+    .js .entry.r:not(.in)::before { transform: scaleY(0); }
+    .js .entry.in::before { animation: grow 1s var(--ease) backwards; }
+    .js .entry.r:not(.in)::after { transform: scale(0); }
+    .js .entry.in::after { animation: pop .5s .15s cubic-bezier(.3, 1.8, .5, 1) backwards; }
+    .js .entry.in .tags li { animation: pop .45s calc(.35s + var(--n) * .045s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+    .js .project.r.in { animation: tilt .8s calc(var(--n) * .11s) var(--ease) backwards; }
+    .js .skills .in h3::after { animation: draw .9s calc(.2s + var(--n) * .09s) var(--ease) backwards; }
+    .js .langs .in .on { animation: grow .5s calc(.3s + var(--n) * .09s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+    @keyframes grow { from { transform: scaleY(0); } }
+    @keyframes pop { from { opacity: 0; transform: scale(0); } }
+    @keyframes tilt { from { opacity: 0; transform: translateY(50px) rotateX(-22deg); } }
 
-    /* ══ REVEAL & RESPONSIVE ══ */
-    .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s, transform .7s; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
+    /* ───────── Arabe : lecture de droite à gauche ───────── */
+    [dir="rtl"] body { line-height: 1.85; }
+    [dir="rtl"] :is(h1, h2) { letter-spacing: 0; }
+    [dir="rtl"] h1 { font-size: clamp(3rem, 6.4vw, 5.2rem); line-height: 1.4; padding-bottom: .22em; margin-bottom: .1em; }
+    [dir="rtl"] .facts dd { direction: ltr; text-align: right; }
+    [dir="rtl"] h2 { line-height: 1.35; }
+    [dir="rtl"] h3 { line-height: 1.5; }
+    [dir="rtl"] .pack { font-size: .95rem; line-height: 1.35; }
+    [dir="rtl"] :is(.progress, .shelf::after, .skills h3::after) { transform-origin: right; }
+    [dir="rtl"] .links a { background-position: right bottom; }
 
-    @media(max-width:900px) {
-      .hero-inner { grid-template-columns:1fr; }
-      .hero-term  { display:none; }
-      .ag { grid-template-columns:1fr; }
-      .cgrid { grid-template-columns:1fr; }
-    }
-    @media(max-width:768px) {
-      .nav-links {
-        display:none; flex-direction:column;
-        position:absolute; top:62px; left:0; width:100%;
-        background:rgba(8,11,20,.97); padding:1.2rem 6%;
-        gap:1rem; border-bottom:1px solid var(--bdr);
+    /* ───────── Responsive ───────── */
+    @media (max-width: 1190px) {
+      .menu {
+        display: block; min-height: 44px; padding: 0 14px; cursor: pointer;
+        font: 600 1rem var(--body); color: var(--hi);
+        background: none; border: 1.5px solid var(--line); border-radius: 8px;
       }
-      .nav-links.open { display:flex; }
-      .hb { display:flex; }
+      .top .wrap { gap: 12px; }
+      .links {
+        display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0;
+        background: #0d0a1a; padding: 8px 24px 20px; border-bottom: 1px solid var(--line);
+      }
+      .links.open { display: flex; animation: up .3s var(--ease); }
+      .links a { padding: 11px 0; }
+      .links a:hover, .links a[aria-current] { color: var(--neon); background-size: 0 2px; }
+      .skills, .langs { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .band { padding-block: 80px; }
+      .hero .wrap, .about { grid-template-columns: 1fr; gap: 52px; }
+      .hero .wrap { padding-block: 48px 72px; }
+      .entry { grid-template-columns: 1fr; gap: 10px; padding-block: 24px; padding-inline: 36px 0; }
+      .entry::before { inset-inline-start: 7px; }
+      .entry::after { inset-inline-start: 0; top: 30px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 40px); }
+      .projects, .contact dl { grid-template-columns: 1fr; }
+      .project { padding: 26px; min-height: 0; }
+      .shelf { height: 140px; gap: 5px; padding-inline: 6px; }
+      .pack, .pack.round { font-size: .9rem; padding-inline: 3px; max-height: 126px; }
+    }
+    @media (max-width: 560px) {
+      .top-gh { display: none; }   /* le bouton GitHub reste juste en dessous, dans l'accueil */
+      .lang button { min-width: 34px; min-height: 38px; padding: 0 4px; font-size: .82rem; }
+      .menu { padding-inline: 11px; }
+      .top .wrap { gap: 10px; }
+      [dir="rtl"] .brand { font-size: 1.05rem; }
+      [dir="rtl"] .menu { font-size: .9rem; }
+    }
+    @media (max-width: 480px) {
+      .skills, .langs { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      h1 { background-position: 38% 0; }
+      #rain { display: none; }
     }
   </style>
 </head>
 <body>
 
-<canvas id="mc"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
 
-<!-- ══ NAV ══ -->
-<nav>
-  <div class="nl">draoui_ines<span class="bk">_</span></div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">about</a></li>
-    <li><a href="#experience">experience</a></li>
-    <li><a href="#education">education</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#skills">skills</a></li>
-    <li><a href="#languages">languages</a></li>
-    <li><a href="#contact">contact</a></li>
-  </ul>
-  <div class="hb" id="hb" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
+<!-- Icône GitHub réutilisée dans la page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil" data-t="name">Draoui Ines</a>
+    <nav aria-label="Navigation principale" data-t-label="a.nav">
+      <ul class="links" id="links">
+        <li><a href="#apropos" data-t="nav.about">À propos</a></li>
+        <li><a href="#experience" data-t="experience">Expériences</a></li>
+        <li><a href="#formation" data-t="nav.education">Formation</a></li>
+        <li><a href="#projets" data-t="nav.projects">Projets</a></li>
+        <li><a href="#competences" data-t="skills">Compétences</a></li>
+        <li><a href="#langues" data-t="languages">Langues</a></li>
+        <li><a href="#contact" data-t="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn top-gh" href="https://github.com/inessss339" target="_blank" rel="noopener">
+      <svg width="18" height="18" aria-hidden="true"><use href="#gh"/></svg>GitHub
+    </a>
+    <div class="lang" role="group" aria-label="Langue de la page" data-t-label="a.lang">
+      <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">ENG</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
+    </div>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   </div>
-</nav>
+</header>
 
-<!-- ══ HERO ══ -->
-<section id="hero">
-  <div class="hero-inner">
+<main>
 
-    <!-- Left text -->
+<!-- ───────── Accueil ───────── -->
+<section class="hero" id="accueil">
+  <div class="wrap">
     <div>
-      <div class="hero-prompt"><span class="ps">❯</span> whoami</div>
-      <h1 class="hero-name">Draoui<br><span class="ac">Ines</span></h1>
-      <p class="hero-role"><span id="tw"></span><span class="cur"></span></p>
-      <p class="hero-desc">
-        Ingénieure en Systèmes d'Information &amp; Logiciel, animatrice commerciale passionnée.
-        Je combine technologie et sens du contact pour créer des expériences à valeur ajoutée.
+      <h1 data-t="name">Draoui Ines</h1>
+      <ul class="roles">
+        <li style="--c:var(--violet)" data-t="role.dev">Développeuse web</li>
+        <li style="--c:var(--berry)" data-t="role.supervisor">Superviseure commerciale</li>
+        <li style="--c:var(--rose)" data-t="role.promoter">Animatrice commerciale</li>
+        <li style="--c:var(--saffron)" data-t="role.firstaid">Secouriste certifiée</li>
+      </ul>
+      <p class="intro" data-t="intro">
+        Étudiante en Master 2 Génie Logiciel, je combine technologie et sens du contact :
+        je développe des sites web et je fais vivre les marques en point de vente, en Algérie.
       </p>
-      <div class="hero-badges">
-        <span class="badge"><i class="fas fa-code"></i> Web Developer</span>
-        <span class="badge r"><i class="fas fa-store"></i> Animatrice Commerciale</span>
-        <span class="badge c"><i class="fas fa-pills"></i> Vente &amp; Pharmacie</span>
-        <span class="badge g"><i class="fas fa-certificate"></i> Secourisme Certifiée</span>
-      </div>
-      <div class="hero-btns">
-        <a href="#experience" class="btn-neon"><i class="fas fa-terminal"></i> Mon Parcours</a>
-        <a href="#contact"    class="btn-ghost"><i class="fas fa-paper-plane"></i> Me contacter</a>
-      </div>
-      <div class="hero-strip">
-        <div class="hs-item"><i class="fas fa-envelope"></i> inesdraoui55@gmail.com</div>
-        <div class="hs-item"><i class="fas fa-phone"></i> +213 783 962 669</div>
-        <div class="hs-item"><i class="fas fa-map-marker-alt"></i> Tiaret, Algérie</div>
+      <div class="actions">
+        <a class="btn solid" href="#contact" data-t="cta.contact">Me contacter</a>
+        <a class="btn" href="https://github.com/inessss339" target="_blank" rel="noopener">
+          <svg width="20" height="20" aria-hidden="true"><use href="#gh"/></svg><span data-t="cta.github">Voir mon GitHub</span>
+        </a>
       </div>
     </div>
 
-    <!-- Right – terminal card -->
-    <div class="hero-term">
-      <div class="term-bar">
-        <span class="dot dr"></span>
-        <span class="dot dy"></span>
-        <span class="dot dg"></span>
-        <span class="term-ttl">ines.profile.js</span>
+    <div>
+      <div class="filters" role="group" aria-label="Filtrer les compétences du rayon" data-t-label="a.filter">
+        <button type="button" data-filter="all" aria-pressed="true" data-t="filter.all">Tout le rayon</button>
+        <button type="button" data-filter="it" aria-pressed="false" data-t="filter.it">Informatique</button>
+        <button type="button" data-filter="biz" aria-pressed="false" data-t="filter.biz">Commerce</button>
       </div>
-      <div class="term-body">
-        <div class="tl"><span class="kw">const</span> <span class="fn">developer</span> = {</div>
-        <div class="tl i1"><span class="str">name</span>:       <span class="str">"Draoui Ines"</span>,</div>
-        <div class="tl i1"><span class="str">role</span>:       <span class="str">"Full-Stack &amp; Commercial"</span>,</div>
-        <div class="tl i1"><span class="str">location</span>:   <span class="str">"Tiaret 🇩🇿"</span>,</div>
-        <div class="tl i1"><span class="str">education</span>:  <span class="str">"Master Génie Logiciel"</span>,</div>
-        <div class="tl i1"><span class="str">skills</span>: [</div>
-        <div class="tl i2"><span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"PHP"</span>, <span class="str">"SQL"</span>,</div>
-        <div class="tl i2"><span class="str">"Communication"</span>, <span class="str">"Commerce"</span>,</div>
-        <div class="tl i2"><span class="str">"Secourisme"</span></div>
-        <div class="tl i1">],</div>
-        <div class="tl i1"><span class="str">brands</span>:    <span class="nm">11</span>,</div>
-        <div class="tl i1"><span class="str">langues</span>:   <span class="nm">4</span>,</div>
-        <div class="tl i1"><span class="str">available</span>: <span class="rs">true</span> <span class="cm">// hire me! ✨</span></div>
-        <div class="tl">};</div>
-        <div class="tl" style="margin-top:.8rem"><span class="cm">// Ready to build &amp; sell 🚀</span></div>
+      <div class="unit">
+      <ul class="shelf">
+        <li class="pack"       data-k="it"  style="--i:0;--w:1.1;--h:104px;--bg:var(--violet)">HTML CSS</li>
+        <li class="pack round" data-k="biz" style="--i:1;--w:2;--h:134px;--bg:var(--berry)" data-t="pack.promo">Animation commerciale</li>
+        <li class="pack tall"  data-k="it"  style="--i:2;--w:.8;--h:118px;--bg:var(--lilac);--fg:var(--ink)">JavaScript</li>
+        <li class="pack cap"   data-k="it"  style="--i:3;--w:1.1;--h:92px;--bg:var(--deep)">PHP</li>
+      </ul>
+      <ul class="shelf">
+        <li class="pack tall cap" data-k="biz" style="--i:4;--w:.8;--h:138px;--bg:var(--berry)" data-t="pack.supervision">Supervision</li>
+        <li class="pack"       data-k="it"  style="--i:5;--w:1.7;--h:86px;--bg:var(--deep)">Docker</li>
+        <li class="pack round" data-k="it"  style="--i:6;--w:1.1;--h:120px;--bg:var(--violet)">SQL</li>
+        <li class="pack"       data-k="biz" style="--i:7;--w:1.4;--h:102px;--bg:var(--saffron);--fg:var(--ink)" data-t="pack.sales">Vente</li>
+      </ul>
+      <ul class="shelf">
+        <li class="pack"       data-k="biz" style="--i:8;--w:1.9;--h:94px;--bg:var(--rose);--fg:var(--ink)" data-t="pack.advice">Conseil client</li>
+        <li class="pack round" data-k="it"  style="--i:9;--w:1.5;--h:132px;--bg:var(--lilac);--fg:var(--ink)" data-t="pack.ai">Outils d’IA</li>
+        <li class="pack tall"  data-k="biz" style="--i:10;--w:.8;--h:122px;--bg:var(--berry)" data-t="pack.negotiation">Négociation</li>
+        <li class="pack cap"   data-k="it"  style="--i:11;--w:1;--h:100px;--bg:var(--violet)">Git</li>
+      </ul>
       </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ ABOUT ══ -->
-<section id="about">
-  <div class="slbl">about me</div>
-  <h2 class="stitle">Qui suis-<span class="ac">je ?</span></h2>
-  <div class="srule"></div>
-  <div class="ag">
-    <div class="at reveal">
-      <p>
-        Animatrice commerciale avec plus de <strong>deux ans d'expérience</strong> auprès de plusieurs marques
-        et agences publicitaires, j'ai développé un excellent sens du contact, de la communication et de la <em>persuasion</em>.
-      </p>
-      <p>
-        Titulaire d'une <strong>Licence en Ingénierie des Systèmes d'Information et du Logiciel (ISIL)</strong>,
-        je suis actuellement étudiante en <strong>Master 1 Génie Logiciel</strong>. Mon projet de fin d'études
-        porte sur la conception et le développement d'un site <em>e-commerce</em> avec gestion des commandes.
-      </p>
-      <p>
-        Mon profil hybride — <em>commerce &amp; informatique</em> — me permet d'aborder les défis
-        avec polyvalence, rigueur et créativité. Je souhaite évoluer vers un poste de
-        <strong>déléguée commerciale</strong> tout en valorisant mes compétences techniques.
-      </p>
-    </div>
-    <div class="astats reveal">
-      <div class="asc"><div class="asn">2+</div><div class="asl">Ans d'expérience commerciale</div></div>
-      <div class="asc"><div class="asn">11</div><div class="asl">Marques représentées</div></div>
-      <div class="asc"><div class="asn">5</div><div class="asl">Projets informatiques</div></div>
-      <div class="asc"><div class="asn">4</div><div class="asl">Langues maîtrisées</div></div>
     </div>
   </div>
 </section>
 
-<!-- ══ EXPERIENCE ══ -->
-<section id="experience">
-  <div class="slbl">work experience</div>
-  <h2 class="stitle">Expériences <span class="ac">Professionnelles</span></h2>
-  <div class="srule"></div>
-  <div class="tmline">
+<!-- ───────── À propos ───────── -->
+<section class="band" id="apropos">
+  <div class="wrap about">
+    <div>
+      <h2 data-t="about.title">Le commerce et l’informatique, dans un même profil</h2>
+      <p data-t="about.p1">
+        Animatrice commerciale avec plus de <strong>trois ans d’expérience</strong> auprès de plusieurs marques
+        et agences publicitaires, j’ai développé un excellent sens du contact, de la communication et de la persuasion.
+      </p>
+      <p data-t="about.p2">
+        Titulaire d’une <strong>Licence en Ingénierie des Systèmes d’Information et du Logiciel (ISIL)</strong>,
+        je suis actuellement étudiante en <strong data-t="master.title">Master 2 Génie Logiciel</strong>. Mon projet de fin d’études porte
+        sur la conception et le développement d’un site e-commerce avec gestion des commandes.
+      </p>
+      <p data-t="about.p3">
+        Ce double profil me permet d’aborder les défis avec polyvalence, rigueur et créativité. Je souhaite évoluer
+        vers un poste de <strong>déléguée commerciale</strong> tout en valorisant mes compétences techniques.
+      </p>
+    </div>
+    <dl class="facts">
+      <div><dt data-t="fact.years">ans d’expérience commerciale</dt><dd>3+</dd></div>
+      <div><dt data-t="fact.brands">marques représentées</dt><dd>11</dd></div>
+      <div><dt data-t="fact.projects">projets informatiques</dt><dd>4</dd></div>
+      <div><dt data-t="fact.languages">langues</dt><dd>4</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <!-- Animatrice -->
-    <div class="tli">
-      <div class="tld"><i class="fas fa-bullhorn"></i></div>
-      <div class="tlb">
-        <span class="tlp">Janvier 2024 → En cours</span>
-        <div class="tltitle">Animatrice Commerciale – Plusieurs Marques &amp; Agences Publicitaires</div>
-        <div class="tlorg"><i class="fas fa-map-marker-alt"></i> Tiaret, Algérie</div>
-        <div class="tldesc">
-          Promotion et animation commerciale terrain pour un large portefeuille de marques.
+<!-- ───────── Expériences ───────── -->
+<section class="band tint" id="experience">
+  <div class="wrap">
+    <h2 data-t="experience.title">Expériences professionnelles</h2>
+
+    <article class="entry">
+      <p class="when" data-t="promo.when">Depuis janvier 2024</p>
+      <div>
+        <h3 data-t="role.promoter">Animatrice commerciale</h3>
+        <p class="where" data-t="promo.where">Plusieurs marques et agences publicitaires, Algérie</p>
+        <p class="desc" data-t="promo.desc">
+          Promotion et animation commerciale sur le terrain pour un large portefeuille de marques.
           Développement des ventes, conseil client, merchandising et représentation en point de vente.
-        </div>
-        <div class="tltags">
-          <span class="tltag">SNAPO</span><span class="tltag">Pril Isis</span>
-          <span class="tltag">Margarine Mani</span><span class="tltag">Cotex</span>
-          <span class="tltag">Margarine SOL</span><span class="tltag">Chocolat CHOCOLATI</span>
-          <span class="tltag">Fromage TIP TOP</span><span class="tltag">OMO</span>
-          <span class="tltag">Signale</span><span class="tltag">JOMBO</span><span class="tltag">YUMI</span>
-        </div>
+        </p>
+        <ul class="tags" aria-label="Marques représentées" data-t-label="a.brands">
+          <li>SNAPO</li><li>Pril Isis</li><li>Margarine Mani</li><li>Cotex</li><li>Margarine SOL</li>
+          <li>Chocolat CHOCOLATI</li><li>Fromage TIP TOP</li><li>OMO</li><li>Signale</li><li>JOMBO</li><li>YUMI</li>
+        </ul>
       </div>
-    </div>
+    </article>
 
-    <!-- Vendeuse en pharmacie -->
-    <div class="tli">
-      <div class="tld" style="color:var(--neon2);box-shadow:var(--glow2)"><i class="fas fa-pills"></i></div>
-      <div class="tlb" style="border-left:3px solid var(--neon2)">
-        <span class="tlp" style="color:var(--neon2);background:rgba(224,108,117,.1);border-color:rgba(224,108,117,.25)">Durée : 3 mois</span>
-        <div class="tltitle">Vendeuse en Pharmacie</div>
-        <div class="tlorg"><i class="fas fa-map-marker-alt"></i> Tiaret, Algérie</div>
-        <div class="tldesc">
+    <article class="entry">
+      <p class="when" data-t="pharmacy.when">3 mois</p>
+      <div>
+        <h3 data-t="pharmacy.title">Vendeuse en pharmacie</h3>
+        <p class="where" data-t="algeria">Algérie</p>
+        <p class="desc" data-t="pharmacy.desc">
           Accueil et conseil des clients, vente de produits pharmaceutiques et parapharmaceutiques.
           Réception des stocks, étiquetage et tenue du rayon officinal.
-        </div>
-        <div class="tltags">
-          <span class="tltag">Conseil client</span>
-          <span class="tltag">Gestion des stocks</span>
-          <span class="tltag">Produits pharmaceutiques</span>
-          <span class="tltag">Vente</span>
-        </div>
+        </p>
       </div>
-    </div>
+    </article>
 
-    <!-- NAFTAL -->
-    <div class="tli">
-      <div class="tld" style="color:var(--gold);box-shadow:0 0 20px rgba(229,192,123,.3)"><i class="fas fa-industry"></i></div>
-      <div class="tlb">
-        <span class="tlp">2024</span>
-        <div class="tltitle">Stage Pratique – NAFTAL</div>
-        <div class="tlorg"><i class="fas fa-map-marker-alt"></i> Tiaret, Algérie</div>
-        <div class="tldesc">
-          Stage d'immersion professionnelle, observation des processus internes et application des
+    <article class="entry">
+      <p class="when">2024</p>
+      <div>
+        <h3 data-t="naftal.title">Stage pratique chez NAFTAL</h3>
+        <p class="where" data-t="algeria">Algérie</p>
+        <p class="desc" data-t="naftal.desc">
+          Stage d’immersion professionnelle : observation des processus internes et application des
           connaissances académiques en milieu industriel réel.
-        </div>
-        <div class="tltags">
-          <span class="tltag">Stage terrain</span><span class="tltag">NAFTAL</span>
-        </div>
+        </p>
       </div>
-    </div>
+    </article>
+  </div>
+</section>
 
-    <!-- Secourisme -->
-    <div class="tli">
-      <div class="tld" style="color:var(--green);box-shadow:0 0 20px rgba(152,195,121,.3)"><i class="fas fa-medal"></i></div>
-      <div class="tlb">
-        <span class="tlp" style="color:var(--green);background:rgba(152,195,121,.1);border-color:rgba(152,195,121,.25)">Janvier – Février 2026</span>
-        <div class="tltitle">Diplôme International de Secourisme</div>
-        <div class="tlorg"><i class="fas fa-building"></i> SONATIBA – Protection Civile &amp; Ministère des Affaires Étrangères</div>
-        <div class="tldesc">
+<!-- ───────── Formation ───────── -->
+<section class="band" id="formation">
+  <div class="wrap">
+    <h2 data-t="education.title">Formation et certification</h2>
+
+    <article class="entry">
+      <p class="when" data-t="master.when">Depuis 2025, en cours</p>
+      <div>
+        <h3 data-t="master.title">Master 2 Génie Logiciel</h3>
+        <p class="where" data-t="university">Université Ibn Khaldoun, Département d’Informatique</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="when" data-t="firstaid.when">Janvier à février 2026</p>
+      <div>
+        <h3 data-t="firstaid.title">Diplôme international de secourisme</h3>
+        <p class="where" data-t="firstaid.where">SONATIBA, Protection Civile et Ministère des Affaires Étrangères</p>
+        <p class="desc" data-t="firstaid.desc">
           Formation intensive aux premiers secours. Certification internationale reconnue par les autorités algériennes.
-        </div>
-        <div class="tltags">
-          <span class="tltag">Premiers secours</span>
-          <span class="tltag">Certification internationale</span>
-          <span class="tltag">Protection Civile</span>
-        </div>
+        </p>
       </div>
-    </div>
+    </article>
 
+    <article class="entry">
+      <p class="when" data-t="licence.when">2022 à 2025</p>
+      <div>
+        <h3 data-t="licence.title">Licence ISIL, Ingénierie des Systèmes d’Information et du Logiciel</h3>
+        <p class="where" data-t="university">Université Ibn Khaldoun, Département d’Informatique</p>
+      </div>
+    </article>
   </div>
 </section>
 
-<!-- ══ EDUCATION ══ -->
-<section id="education">
-  <div class="slbl">education</div>
-  <h2 class="stitle">Formation <span class="ac">Académique</span></h2>
-  <div class="srule"></div>
-  <div class="egrid">
-
-    <div class="ecard">
-      <span class="ebadge">En cours</span>
-      <div class="eico"><i class="fas fa-graduation-cap"></i></div>
-      <div class="ep">2025 → En cours</div>
-      <div class="ed">Master 1 – Génie Logiciel</div>
-      <div class="es">Université IBN KHALDOUN TIARET<br>Département d'Informatique</div>
-    </div>
-
-    <div class="ecard">
-      <div class="eico"><i class="fas fa-university"></i></div>
-      <div class="ep">2022 → 2025</div>
-      <div class="ed">Licence ISIL – Ingénierie des Systèmes d'Information et du Logiciel</div>
-      <div class="es">Université IBN KHALDOUN TIARET<br>Département d'Informatique</div>
-    </div>
-
-    <div class="ecard">
-      <div class="eico" style="color:var(--neon2);background:rgba(224,108,117,.1);border-color:rgba(224,108,117,.18)"><i class="fas fa-heartbeat"></i></div>
-      <div class="ep">Janvier – Février 2026</div>
-      <div class="ed">Diplôme International de Secourisme</div>
-      <div class="es">SONATIBA · Protection Civile<br>Ministère des Affaires Étrangères</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ PROJECTS ══ -->
-<section id="projects">
-  <div class="slbl">projects</div>
-  <h2 class="stitle">Projets <span class="ac">d'Études</span></h2>
-  <div class="srule"></div>
-  <div class="pgrid">
-
-    <div class="pcard">
-      <div class="pnum">01 // e-commerce</div>
-      <div class="pirow"><div class="pico"><i class="fas fa-shopping-cart"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
-      <div class="ptitle">Site E-commerce</div>
-      <div class="pdesc">Gestion des ventes, retours et stock. Plateforme de vente en ligne complète avec interface admin.</div>
-      <div class="ptech"><span>HTML</span><span>CSS</span><span>PHP</span><span>SQL</span></div>
-    </div>
-
-    <div class="pcard">
-      <div class="pnum">02 // restaurant</div>
-      <div class="pirow"><div class="pico"><i class="fas fa-utensils"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
-      <div class="ptitle">Site pour Restaurant</div>
-      <div class="pdesc">Gestion des commandes et menu en ligne pour un établissement de restauration.</div>
-      <div class="ptech"><span>HTML</span><span>CSS</span><span>PHP</span></div>
-    </div>
-
-    <div class="pcard">
-      <div class="pnum">03 // testing</div>
-      <div class="pirow"><div class="pico"><i class="fas fa-flask-vial"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
-      <div class="ptitle">Application de Test</div>
-      <div class="pdesc">Vérification formelle des propositions de modules avec validation automatisée.</div>
-      <div class="ptech"><span>Logique formelle</span><span>Tests</span></div>
-    </div>
-
-    <div class="pcard">
-      <div class="pnum">04 // dashboard</div>
-      <div class="pirow"><div class="pico"><i class="fas fa-microscope"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
-      <div class="ptitle">Tableau de Bord Labo Médical</div>
-      <div class="pdesc">Dashboard de gestion d'un laboratoire médical avec suivi des analyses et patients.</div>
-      <div class="ptech"><span>HTML</span><span>CSS</span><span>PHP</span><span>SQL</span></div>
-    </div>
-
-    <div class="pcard">
-      <div class="pnum">05 // banking</div>
-      <div class="pirow"><div class="pico"><i class="fas fa-landmark"></i></div><div class="parr"><i class="fas fa-arrow-up-right-from-square"></i></div></div>
-      <div class="ptitle">TP Gestion Bancaire</div>
-      <div class="pdesc">Système de gestion d'une banque avec base de données relationnelle et transactions.</div>
-      <div class="ptech"><span>SQL</span><span>Base de données</span><span>PHP</span></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ SKILLS ══ -->
-<section id="skills">
-  <div class="slbl">skills</div>
-  <h2 class="stitle">Compétences <span class="ac">Techniques</span></h2>
-  <div class="srule"></div>
-  <div class="scols">
-
-    <div class="sgroup">
-      <div class="sgtitle"><i class="fas fa-code"></i> Développement Web</div>
-      <div class="sbar">
-        <div class="sbrt"><span class="nm2">HTML / CSS</span><span class="pc">80%</span></div>
-        <div class="btrack"><div class="bfill" data-width="80"></div></div>
-      </div>
-      <div class="sbar">
-        <div class="sbrt"><span class="nm2">PHP</span><span class="pc">65%</span></div>
-        <div class="btrack"><div class="bfill" data-width="65"></div></div>
-      </div>
-      <div class="sbar">
-        <div class="sbrt"><span class="nm2">SQL / Base de données</span><span class="pc">70%</span></div>
-        <div class="btrack"><div class="bfill" data-width="70"></div></div>
-      </div>
-      <div class="sbar">
-        <div class="sbrt"><span class="nm2">Microsoft Office</span><span class="pc">90%</span></div>
-        <div class="btrack"><div class="bfill" data-width="90"></div></div>
-      </div>
-    </div>
-
-    <div class="sgroup">
-      <div class="sgtitle"><i class="fas fa-chart-line"></i> Commercial &amp; Vente</div>
-      <div class="sbar">
-        <div class="sbrt"><span class="nm2">Animation Commerciale</span><span class="pc">95%</span></div>
-        <div class="btrack"><div class="bfill r2" data-width="95"></div></div>
-      </div>
-      <div class="sbar">
-        <div class="sbrt"><span class="nm2">Communication Client</span><span class="pc">92%</span></div>
-        <div class="btrack"><div class="bfill r2" data-width="92"></div></div>
-      </div>
-      <div class="sbar">
-        <div class="sbrt"><span class="nm2">Négociation &amp; Persuasion</span><span class="pc">85%</span></div>
-        <div class="btrack"><div class="bfill r2" data-width="85"></div></div>
-      </div>
-      <div class="sbar">
-        <div class="sbrt"><span class="nm2">Organisation d'Événements</span><span class="pc">80%</span></div>
-        <div class="btrack"><div class="bfill r2" data-width="80"></div></div>
-      </div>
-    </div>
-
-    <div class="sgroup">
-      <div class="sgtitle"><i class="fas fa-layer-group"></i> Stack &amp; Outils</div>
-      <div class="tchip">
-        <span class="tc"><i class="fab fa-html5"></i> HTML5</span>
-        <span class="tc"><i class="fab fa-css3-alt"></i> CSS3</span>
-        <span class="tc"><i class="fab fa-php"></i> PHP</span>
-        <span class="tc"><i class="fas fa-database"></i> MySQL</span>
-        <span class="tc"><i class="fab fa-js"></i> JavaScript</span>
-        <span class="tc"><i class="fab fa-git-alt"></i> Git</span>
-        <span class="tc"><i class="fas fa-file-excel"></i> Excel</span>
-        <span class="tc"><i class="fas fa-file-powerpoint"></i> PowerPoint</span>
-      </div>
-    </div>
-
-    <div class="sgroup">
-      <div class="sgtitle"><i class="fas fa-heart"></i> Soft Skills</div>
-      <div class="sschip">
-        <span class="sc">Travail en équipe</span>
-        <span class="sc">Résolution de problèmes</span>
-        <span class="sc">Organisation &amp; rigueur</span>
-        <span class="sc">Patience</span>
-        <span class="sc">Attitude positive</span>
-        <span class="sc">Communication claire</span>
-        <span class="sc">Dynamisme</span>
-        <span class="sc">Orientée résultats</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ LANGUAGES ══ -->
-<section id="languages">
-  <div class="slbl">languages</div>
-  <h2 class="stitle">Langues <span class="ac">Maîtrisées</span></h2>
-  <div class="srule"></div>
-  <div class="lgrid">
-    <div class="lcard reveal"><div class="lflag">🇩🇿</div><div class="lname">Arabe</div><span class="llvl">C2 – Natif</span></div>
-    <div class="lcard reveal"><div class="lflag">🇫🇷</div><div class="lname">Français</div><span class="llvl">B1 – Intermédiaire</span></div>
-    <div class="lcard reveal"><div class="lflag">🇬🇧</div><div class="lname">Anglais</div><span class="llvl">B1 – Intermédiaire</span></div>
-    <div class="lcard reveal"><div class="lflag">🇩🇪</div><div class="lname">Allemand</div><span class="llvl">A2 – En cours</span></div>
-  </div>
-</section>
-
-<!-- ══ CONTACT ══ -->
-<section id="contact">
-  <div class="slbl">contact</div>
-  <h2 class="stitle">Me <span class="ac">Contacter</span></h2>
-  <div class="srule"></div>
-  <div class="ci">
-    <p class="reveal" style="color:var(--txt);font-size:.97rem">
-      Disponible pour toute opportunité — développement web, délégation commerciale ou collaboration.
-    </p>
-    <div class="cgrid reveal">
-      <a href="mailto:inesdraoui55@gmail.com" class="ccard">
-        <div class="cico"><i class="fas fa-envelope"></i></div>
-        <div><div class="clbl">// email</div><div class="cval">inesdraoui55@gmail.com</div></div>
+<!-- ───────── Projets ───────── -->
+<section class="band tint" id="projets">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="projects.title">Projets d’études</h2>
+      <a class="btn" href="https://github.com/inessss339" target="_blank" rel="noopener">
+        <svg width="20" height="20" aria-hidden="true"><use href="#gh"/></svg><span data-t="cta.github">Voir mon GitHub</span>
       </a>
-      <a href="tel:+213783962669" class="ccard">
-        <div class="cico"><i class="fas fa-phone"></i></div>
-        <div><div class="clbl">// téléphone</div><div class="cval">+213 783 962 669</div></div>
-      </a>
-      <div class="ccard">
-        <div class="cico"><i class="fas fa-map-marker-alt"></i></div>
-        <div><div class="clbl">// localisation</div><div class="cval">Tiaret, Algérie</div></div>
+    </div>
+    <div class="projects">
+      <article class="project" style="--c:var(--neon)">
+        <h3 data-t="shop.title">Site e-commerce</h3>
+        <p data-t="shop.desc">Plateforme de vente en ligne complète, avec gestion des ventes, des retours et du stock, et une interface d’administration.</p>
+        <p class="tech">HTML, CSS, PHP, SQL</p>
+      </article>
+      <article class="project" style="--c:var(--coral)">
+        <h3 data-t="lab.title">Tableau de bord pour laboratoire médical</h3>
+        <p data-t="lab.desc">Gestion d’un laboratoire médical avec suivi des analyses et des patients.</p>
+        <p class="tech">HTML, CSS, PHP, SQL</p>
+      </article>
+      <article class="project" style="--c:var(--gold)">
+        <h3 data-t="bank.title">Gestion bancaire</h3>
+        <p data-t="bank.desc">Système de gestion d’une banque avec base de données relationnelle et transactions.</p>
+        <p class="tech" data-t="bank.tech">PHP, SQL, base de données</p>
+      </article>
+      <article class="project" style="--c:#a78bfa">
+        <h3 data-t="test.title">Application de test</h3>
+        <p data-t="test.desc">Vérification formelle des propositions de modules avec validation automatisée.</p>
+        <p class="tech" data-t="test.tech">Logique formelle, tests</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── Compétences ───────── -->
+<section class="band" id="competences">
+  <div class="wrap">
+    <h2 data-t="skills">Compétences</h2>
+    <div class="skills">
+      <div style="--c:var(--violet)">
+        <h3 data-t="skills.web">Développement web</h3>
+        <ul>
+          <li data-t="skills.html">HTML5 et CSS3</li>
+          <li>JavaScript</li>
+          <li>PHP</li>
+          <li data-t="skills.sql">SQL et MySQL</li>
+          <li data-t="skills.db">Conception de bases de données</li>
+        </ul>
       </div>
-      <div class="ccard" style="border-color:rgba(152,195,121,.2)">
-        <div class="cico" style="color:var(--green);background:rgba(152,195,121,.1);border-color:rgba(152,195,121,.2)"><i class="fas fa-circle-check"></i></div>
-        <div><div class="clbl">// statut</div><div class="cval" style="color:var(--green)">Disponible ✓</div></div>
+      <div style="--c:var(--lilac)">
+        <h3 data-t="skills.tools">Outils et technologies</h3>
+        <ul>
+          <li>Docker</li>
+          <li data-t="skills.git">Git et GitHub</li>
+          <li data-t="skills.ai">Bonne maîtrise des outils d’IA</li>
+          <li>Microsoft Office</li>
+          <li data-t="skills.excel">Excel et PowerPoint</li>
+        </ul>
+      </div>
+      <div style="--c:var(--berry)">
+        <h3 data-t="skills.biz">Commerce et vente</h3>
+        <ul>
+          <li data-t="skills.supervision">Supervision commerciale</li>
+          <li data-t="pack.promo">Animation commerciale</li>
+          <li data-t="skills.communication">Communication client</li>
+          <li data-t="skills.negotiation">Négociation et persuasion</li>
+          <li data-t="skills.merch">Merchandising</li>
+          <li data-t="skills.events">Organisation d’événements</li>
+        </ul>
+      </div>
+      <div style="--c:var(--saffron)">
+        <h3 data-t="skills.soft">Qualités personnelles</h3>
+        <ul>
+          <li data-t="soft.team">Travail en équipe</li>
+          <li data-t="soft.problem">Résolution de problèmes</li>
+          <li data-t="soft.rigour">Organisation et rigueur</li>
+          <li data-t="soft.clear">Communication claire</li>
+          <li data-t="soft.adapt">Adaptabilité</li>
+          <li data-t="soft.time">Gestion du temps</li>
+          <li data-t="soft.initiative">Esprit d’initiative</li>
+          <li data-t="soft.patience">Patience et attitude positive</li>
+          <li data-t="soft.drive">Dynamisme et sens du résultat</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ FOOTER ══ -->
-<footer>
-  <p>© 2026 <span class="n">Draoui Ines</span> — Built with <span class="r">♥</span> · Tiaret, Algérie</p>
-</footer>
+<!-- ───────── Langues ───────── -->
+<section class="band tint" id="langues">
+  <div class="wrap">
+    <h2 data-t="languages">Langues</h2>
+    <div class="langs">
+      <div><h3 data-t="lang.ar">Arabe</h3><p data-t="lang.ar.level">C2, langue maternelle</p><div class="scale" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div><h3 data-t="lang.en">Anglais</h3><p data-t="lang.en.level">B2, intermédiaire avancé</p><div class="scale" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div><h3 data-t="lang.fr">Français</h3><p data-t="lang.fr.level">B1, intermédiaire</p><div class="scale" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      <div><h3 data-t="lang.de">Allemand</h3><p data-t="lang.de.level">A2, en cours</p><div class="scale" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
 
-<!-- ══════════════ SCRIPTS ══════════════ -->
+<!-- ───────── Contact ───────── -->
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 data-t="contact.title">Travaillons ensemble</h2>
+    <p class="lead" data-t="contact.lead">Je suis disponible pour toute opportunité : développement web, délégation commerciale ou collaboration.</p>
+    <dl>
+      <div><dt data-t="contact.email">E-mail</dt><dd><a href="mailto:inesdraoui55@gmail.com" dir="ltr">inesdraoui55@gmail.com</a></dd></div>
+      <div><dt data-t="contact.phone">Téléphone</dt><dd><a href="tel:+213783962669" dir="ltr">+213 783 962 669</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/inessss339" target="_blank" rel="noopener" dir="ltr">github.com/inessss339</a></dd></div>
+      <div><dt data-t="contact.place">Localisation</dt><dd data-t="algeria">Algérie</dd></div>
+    </dl>
+    <a class="btn solid" href="mailto:inesdraoui55@gmail.com" data-t="cta.email">M’écrire un e-mail</a>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap" data-t="footer">© 2026 Draoui Ines, Algérie</div></footer>
+
 <script>
-/* Matrix rain */
-(function(){
-  const cv = document.getElementById('mc');
-  const cx = cv.getContext('2d');
-  const ch = 'アイウエカキクケコ01<>{}[]()=>const let fn return import class extends'.split('');
-  let cols, drops;
-  function resize(){
-    cv.width  = window.innerWidth;
-    cv.height = window.innerHeight;
-    cols  = Math.floor(cv.width/20);
-    drops = Array(cols).fill(1);
+  /* ───────── Langues ─────────
+     Le français est lu directement dans la page (attributs data-t).
+     Pour modifier l'anglais ou l'arabe, changer les textes ci-dessous. */
+  const I18N = {
+    fr: { "menu": "Menu", "close": "Fermer", "title": document.title },
+    en: {
+      "name": "Draoui Ines",
+      "nav.about": "About",
+      "experience": "Experience",
+      "nav.education": "Education",
+      "nav.projects": "Projects",
+      "skills": "Skills",
+      "languages": "Languages",
+      "nav.contact": "Contact",
+      "role.dev": "Web developer",
+      "role.supervisor": "Sales supervisor",
+      "role.promoter": "Brand promoter",
+      "role.firstaid": "Certified first aider",
+      "intro": "I am a second-year Master’s student in Software Engineering who combines technology with people skills: I build websites and bring brands to life in stores across Algeria.",
+      "cta.contact": "Contact me",
+      "cta.github": "View my GitHub",
+      "cta.email": "Send me an email",
+      "filter.all": "Full shelf",
+      "filter.it": "Tech",
+      "filter.biz": "Sales",
+      "pack.promo": "Brand promotion",
+      "pack.supervision": "Supervision",
+      "pack.sales": "Sales",
+      "pack.advice": "Customer advice",
+      "pack.ai": "AI tools",
+      "pack.negotiation": "Negotiation",
+      "about.title": "Sales and software in one profile",
+      "about.p1": "As a brand promoter with more than <strong>three years of experience</strong> working with several brands and advertising agencies, I have developed excellent people, communication and persuasion skills.",
+      "about.p2": "I hold a <strong>Bachelor’s degree in Information Systems and Software Engineering (ISIL)</strong> and am currently in the <strong>second year of a Master’s in Software Engineering</strong>. My final-year project is the design and development of an e-commerce site with order management.",
+      "about.p3": "This dual background lets me approach challenges with versatility, rigour and creativity. I would like to move into a <strong>sales representative</strong> role while making use of my technical skills.",
+      "fact.years": "years of sales experience",
+      "fact.brands": "brands represented",
+      "fact.projects": "software projects",
+      "fact.languages": "languages",
+      "experience.title": "Work experience",
+      "promo.when": "Since January 2024",
+      "promo.where": "Several brands and advertising agencies, Algeria",
+      "promo.desc": "In-store promotion and brand activation for a wide portfolio of brands. Sales growth, customer advice, merchandising and brand representation at the point of sale.",
+      "pharmacy.when": "3 months",
+      "pharmacy.title": "Pharmacy sales assistant",
+      "algeria": "Algeria",
+      "pharmacy.desc": "Welcoming and advising customers, selling pharmaceutical and personal care products. Receiving stock, labelling and keeping the pharmacy shelves in order.",
+      "naftal.title": "Internship at NAFTAL",
+      "naftal.desc": "Hands-on placement: observing internal processes and applying academic knowledge in a real industrial setting.",
+      "education.title": "Education and certification",
+      "master.when": "Since 2025, in progress",
+      "master.title": "Master’s in Software Engineering, second year",
+      "university": "Ibn Khaldoun University, Computer Science Department",
+      "firstaid.when": "January to February 2026",
+      "firstaid.title": "International first aid diploma",
+      "firstaid.where": "SONATIBA, Civil Protection and Ministry of Foreign Affairs",
+      "firstaid.desc": "Intensive first aid training. International certification recognised by the Algerian authorities.",
+      "licence.when": "2022 to 2025",
+      "licence.title": "Bachelor’s in Information Systems and Software Engineering (ISIL)",
+      "projects.title": "Academic projects",
+      "shop.title": "E-commerce site",
+      "shop.desc": "A complete online sales platform that manages sales, returns and stock, with an admin interface.",
+      "lab.title": "Medical laboratory dashboard",
+      "lab.desc": "Management of a medical laboratory, with tracking of tests and patients.",
+      "bank.title": "Banking management",
+      "bank.desc": "A bank management system with a relational database and transactions.",
+      "bank.tech": "PHP, SQL, database",
+      "test.title": "Testing application",
+      "test.desc": "Formal verification of module propositions with automated validation.",
+      "test.tech": "Formal logic, testing",
+      "skills.web": "Web development",
+      "skills.html": "HTML5 and CSS3",
+      "skills.sql": "SQL and MySQL",
+      "skills.db": "Database design",
+      "skills.tools": "Tools and technologies",
+      "skills.git": "Git and GitHub",
+      "skills.ai": "Proficient with AI tools",
+      "skills.excel": "Excel and PowerPoint",
+      "skills.biz": "Business and sales",
+      "skills.supervision": "Sales supervision",
+      "skills.communication": "Customer communication",
+      "skills.negotiation": "Negotiation and persuasion",
+      "skills.merch": "Merchandising",
+      "skills.events": "Event organisation",
+      "skills.soft": "Soft skills",
+      "soft.team": "Teamwork",
+      "soft.problem": "Problem solving",
+      "soft.rigour": "Organisation and rigour",
+      "soft.clear": "Clear communication",
+      "soft.adapt": "Adaptability",
+      "soft.time": "Time management",
+      "soft.initiative": "Initiative",
+      "soft.patience": "Patience and a positive attitude",
+      "soft.drive": "Energetic and results-driven",
+      "lang.ar": "Arabic",
+      "lang.ar.level": "C2, native",
+      "lang.en": "English",
+      "lang.en.level": "B2, upper intermediate",
+      "lang.fr": "French",
+      "lang.fr.level": "B1, intermediate",
+      "lang.de": "German",
+      "lang.de.level": "A2, learning",
+      "contact.title": "Let’s work together",
+      "contact.lead": "I am available for any opportunity: web development, sales representation or collaboration.",
+      "contact.email": "Email",
+      "contact.phone": "Phone",
+      "contact.place": "Location",
+      "footer": "© 2026 Draoui Ines, Algeria",
+      "a.nav": "Main navigation",
+      "a.filter": "Filter the skills on the shelf",
+      "a.brands": "Brands represented",
+      "a.lang": "Page language",
+      "menu": "Menu",
+      "close": "Close",
+      "title": "Draoui Ines – Web development and sales"
+    },
+    ar: {
+      "name": "دراوي إيناس",
+      "nav.about": "نبذة عني",
+      "experience": "الخبرات",
+      "nav.education": "التكوين",
+      "nav.projects": "المشاريع",
+      "skills": "المهارات",
+      "languages": "اللغات",
+      "nav.contact": "اتصل بي",
+      "role.dev": "مطوّرة ويب",
+      "role.supervisor": "مشرفة تجارية",
+      "role.promoter": "منشّطة تجارية",
+      "role.firstaid": "مسعفة معتمدة",
+      "intro": "طالبة ماستر 2 في هندسة البرمجيات، أجمع بين التكنولوجيا وحسن التواصل: أطوّر مواقع الويب وأُبرز العلامات التجارية في نقاط البيع بالجزائر.",
+      "cta.contact": "تواصل معي",
+      "cta.github": "حسابي على GitHub",
+      "cta.email": "راسلني عبر البريد",
+      "filter.all": "كل الرف",
+      "filter.it": "المعلوماتية",
+      "filter.biz": "التجارة",
+      "pack.promo": "التنشيط التجاري",
+      "pack.supervision": "الإشراف",
+      "pack.sales": "البيع",
+      "pack.advice": "نصح الزبائن",
+      "pack.ai": "أدوات الذكاء الاصطناعي",
+      "pack.negotiation": "التفاوض",
+      "about.title": "التجارة والمعلوماتية في ملف واحد",
+      "about.p1": "بصفتي منشّطة تجارية بخبرة تفوق <strong>ثلاث سنوات</strong> مع عدة علامات تجارية ووكالات إشهار، طوّرت مهارات ممتازة في التعامل مع الناس والتواصل والإقناع.",
+      "about.p2": "حاصلة على <strong>ليسانس في هندسة نظم المعلومات والبرمجيات (ISIL)</strong>، وأدرس حاليًا في <strong>ماستر 2 هندسة البرمجيات</strong>. يتناول مشروع تخرّجي تصميم وتطوير موقع للتجارة الإلكترونية مع إدارة الطلبات.",
+      "about.p3": "يتيح لي هذا المسار المزدوج مواجهة التحديات بمرونة ودقة وإبداع. أطمح إلى شغل منصب <strong>مندوبة تجارية</strong> مع توظيف مهاراتي التقنية.",
+      "fact.years": "سنوات من الخبرة التجارية",
+      "fact.brands": "علامة تجارية مثّلتها",
+      "fact.projects": "مشاريع معلوماتية",
+      "fact.languages": "لغات",
+      "experience.title": "الخبرات المهنية",
+      "promo.when": "منذ جانفي 2024",
+      "promo.where": "عدة علامات تجارية ووكالات إشهار، الجزائر",
+      "promo.desc": "ترويج وتنشيط تجاري ميداني لمجموعة واسعة من العلامات التجارية. تنمية المبيعات، ونصح الزبائن، وعرض المنتجات، وتمثيل العلامات في نقاط البيع.",
+      "pharmacy.when": "3 أشهر",
+      "pharmacy.title": "بائعة في صيدلية",
+      "algeria": "الجزائر",
+      "pharmacy.desc": "استقبال الزبائن ونصحهم، وبيع المنتجات الصيدلانية وشبه الصيدلانية. استلام المخزون ووضع الملصقات وتنظيم رفوف الصيدلية.",
+      "naftal.title": "تربص تطبيقي في نفطال",
+      "naftal.desc": "تربص ميداني: ملاحظة سير العمل الداخلي وتطبيق المعارف الأكاديمية في بيئة صناعية حقيقية.",
+      "education.title": "التكوين والشهادات",
+      "master.when": "منذ 2025، قيد الدراسة",
+      "master.title": "ماستر 2 هندسة البرمجيات",
+      "university": "جامعة ابن خلدون، قسم الإعلام الآلي",
+      "firstaid.when": "من جانفي إلى فيفري 2026",
+      "firstaid.title": "شهادة دولية في الإسعافات الأولية",
+      "firstaid.where": "SONATIBA، الحماية المدنية ووزارة الشؤون الخارجية",
+      "firstaid.desc": "تكوين مكثّف في الإسعافات الأولية. شهادة دولية معترف بها من السلطات الجزائرية.",
+      "licence.when": "من 2022 إلى 2025",
+      "licence.title": "ليسانس في هندسة نظم المعلومات والبرمجيات (ISIL)",
+      "projects.title": "المشاريع الدراسية",
+      "shop.title": "موقع للتجارة الإلكترونية",
+      "shop.desc": "منصة متكاملة للبيع عبر الإنترنت، مع إدارة المبيعات والمرتجعات والمخزون وواجهة للإدارة.",
+      "lab.title": "لوحة تحكم لمخبر طبي",
+      "lab.desc": "إدارة مخبر طبي مع متابعة التحاليل والمرضى.",
+      "bank.title": "التسيير البنكي",
+      "bank.desc": "نظام لتسيير بنك يعتمد على قاعدة بيانات علائقية ومعاملات.",
+      "bank.tech": "PHP، SQL، قاعدة بيانات",
+      "test.title": "تطبيق للاختبار",
+      "test.desc": "تحقق صوري من قضايا الوحدات مع تصديق آلي.",
+      "test.tech": "المنطق الصوري، الاختبارات",
+      "skills.web": "تطوير الويب",
+      "skills.html": "HTML5 و CSS3",
+      "skills.sql": "SQL و MySQL",
+      "skills.db": "تصميم قواعد البيانات",
+      "skills.tools": "الأدوات والتقنيات",
+      "skills.git": "Git و GitHub",
+      "skills.ai": "إتقان جيد لأدوات الذكاء الاصطناعي",
+      "skills.excel": "Excel و PowerPoint",
+      "skills.biz": "التجارة والبيع",
+      "skills.supervision": "الإشراف التجاري",
+      "skills.communication": "التواصل مع الزبائن",
+      "skills.negotiation": "التفاوض والإقناع",
+      "skills.merch": "عرض المنتجات",
+      "skills.events": "تنظيم الفعاليات",
+      "skills.soft": "المهارات الشخصية",
+      "soft.team": "العمل الجماعي",
+      "soft.problem": "حل المشكلات",
+      "soft.rigour": "التنظيم والدقة",
+      "soft.clear": "التواصل الواضح",
+      "soft.adapt": "القدرة على التكيّف",
+      "soft.time": "إدارة الوقت",
+      "soft.initiative": "روح المبادرة",
+      "soft.patience": "الصبر والإيجابية",
+      "soft.drive": "الحيوية والتركيز على النتائج",
+      "lang.ar": "العربية",
+      "lang.ar.level": "C2، اللغة الأم",
+      "lang.en": "الإنجليزية",
+      "lang.en.level": "B2، فوق المتوسط",
+      "lang.fr": "الفرنسية",
+      "lang.fr.level": "B1، متوسط",
+      "lang.de": "الألمانية",
+      "lang.de.level": "A2، قيد التعلّم",
+      "contact.title": "لنعمل معًا",
+      "contact.lead": "أنا متاحة لأي فرصة: تطوير الويب، أو التمثيل التجاري، أو التعاون.",
+      "contact.email": "البريد الإلكتروني",
+      "contact.phone": "الهاتف",
+      "contact.place": "الموقع",
+      "footer": "© 2026 دراوي إيناس، الجزائر",
+      "a.nav": "التنقل الرئيسي",
+      "a.filter": "تصفية مهارات الرف",
+      "a.brands": "العلامات التجارية",
+      "a.lang": "لغة الصفحة",
+      "menu": "القائمة",
+      "close": "إغلاق",
+      "title": "دراوي إيناس – تطوير الويب والتجارة"
+    }
+  };
+  const texts = document.querySelectorAll('[data-t]');
+  const labels = document.querySelectorAll('[data-t-label]');
+  texts.forEach(el => { I18N.fr[el.dataset.t] ??= el.innerHTML; });
+  labels.forEach(el => { I18N.fr[el.dataset.tLabel] = el.getAttribute('aria-label'); });
+  let lang = 'fr';
+  const t = key => I18N[lang][key] ?? I18N.fr[key];
+
+  function setLang(next) {
+    lang = next;
+    const root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('title');
+    texts.forEach(el => { el.innerHTML = t(el.dataset.t); });
+    labels.forEach(el => el.setAttribute('aria-label', t(el.dataset.tLabel)));
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    setMenu(false);
   }
-  resize();
-  window.addEventListener('resize', resize);
-  setInterval(()=>{
-    cx.fillStyle='rgba(8,11,20,0.05)';
-    cx.fillRect(0,0,cv.width,cv.height);
-    cx.fillStyle='#c678dd';
-    cx.font='13px Fira Code,monospace';
-    drops.forEach((y,i)=>{
-      const c=ch[Math.floor(Math.random()*ch.length)];
-      cx.fillText(c,i*20,y*20);
-      if(y*20>cv.height&&Math.random()>.975) drops[i]=0;
-      drops[i]++;
-    });
-  },65);
-})();
 
-/* Typewriter */
-(function(){
-  const el=document.getElementById('tw');
-  const roles=[
-    'Web Developer (PHP/SQL)',
-    'Animatrice Commerciale',
-    'Vendeuse en Pharmacie',
-    'Étudiante Master Génie Logiciel',
-    'Certifiée Secourisme'
-  ];
-  let ri=0,ci=0,del=false;
-  function tick(){
-    const w=roles[ri];
-    el.textContent=del?w.slice(0,ci--):w.slice(0,ci++);
-    if(!del&&ci>w.length){del=true;setTimeout(tick,1500);return;}
-    if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;}
-    setTimeout(tick,del?40:80);
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    const next = b.dataset.lang;
+    if (next === lang) return;
+    /* Mémorise le choix, et le met dans l'adresse pour pouvoir partager le lien (?lang=en) */
+    try { localStorage.setItem('lang', next); } catch {}
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', next);
+      history.replaceState(null, '', url);
+    } catch {}
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.startViewTransition(() => setLang(next));
+    else setLang(next);
+  }));
+
+  /* Menu mobile */
+  const menu = document.querySelector('.menu');
+  const links = document.getElementById('links');
+  function setMenu(open) {
+    links.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open);
+    menu.textContent = t(open ? 'close' : 'menu');
   }
-  tick();
-})();
-
-/* Mobile nav */
-function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
-
-/* Intersection Observer */
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting)return;
-    e.target.classList.add('visible');
-    e.target.querySelectorAll('.bfill').forEach(b=>{ b.style.width=b.dataset.width+'%'; });
+  menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
-},{threshold:.1});
-document.querySelectorAll('.reveal,.tli,.ecard,.pcard,.sgroup').forEach(el=>io.observe(el));
 
-/* Active nav */
-const secs=document.querySelectorAll('section[id]');
-const nas =document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{
-  let cur='';
-  secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-80) cur=s.id; });
-  nas.forEach(a=>{ a.style.color=a.getAttribute('href')==='#'+cur?'var(--neon)':''; });
-},{passive:true});
+  /* Langue de départ : lien partagé, sinon dernier choix, sinon français */
+  let start = new URLSearchParams(location.search).get('lang');
+  if (!I18N[start]) { try { start = localStorage.getItem('lang'); } catch {} }
+  if (I18N[start] && start !== 'fr') setLang(start);
+
+  /* Filtre du rayon */
+  const filters = document.querySelectorAll('.filters button');
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    filters.forEach(b => b.setAttribute('aria-pressed', b === btn));
+    document.querySelectorAll('.pack').forEach(p =>
+      p.classList.toggle('off', btn.dataset.filter !== 'all' && p.dataset.k !== btn.dataset.filter));
+  }));
+
+  /* Section active dans la navigation */
+  const navLinks = [...links.querySelectorAll('a')];
+  const observer = new IntersectionObserver(entries => entries.forEach(e => {
+    const link = navLinks.find(a => a.hash === '#' + e.target.id);
+    if (!link) return;
+    if (e.isIntersecting) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }), { rootMargin: '-40% 0px -59% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+
+  /* ───────── Animations ───────── */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Barre de progression de lecture */
+  const bar = document.querySelector('.progress');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Rang de chaque élément dans son groupe, pour décaler les apparitions */
+  document.querySelectorAll('.roles, .facts, .tags, .projects, .skills, .langs, .scale, .contact dl')
+    .forEach(g => [...g.children].forEach((el, i) => el.style.setProperty('--n', i)));
+
+  if (!calm) {
+    /* Apparition au défilement */
+    function countUp(dd) {
+      const final = dd.textContent, target = parseInt(final, 10), suffix = final.replace(/\d+/, '');
+      const start = performance.now();
+      (function step(now) {
+        const t = Math.min(Math.max((now - start) / 1100, 0), 1);
+        dd.textContent = t < 1 ? Math.round(target * (1 - (1 - t) ** 3)) + suffix : final;
+        if (t < 1) requestAnimationFrame(step);
+      })(start);
+    }
+    const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      const dd = e.target.matches('.facts div') && e.target.querySelector('dd');
+      if (dd) countUp(dd);
+      reveal.unobserve(e.target);
+    }), { threshold: .15 });
+    document.querySelectorAll('h2, .about p, .facts div, .entry, .project, .skills > div, .langs > div, .contact .lead, .contact dl div')
+      .forEach(el => { el.classList.add('r'); reveal.observe(el); });
+    document.documentElement.classList.add('js');
+
+    /* Le rayon s'incline et les projets s'éclairent avec le curseur */
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const hero = document.querySelector('.hero'), unit = document.querySelector('.unit');
+      hero.addEventListener('pointermove', e => {
+        unit.style.setProperty('--ry', (e.clientX / innerWidth - .5) * 12 + 'deg');
+        unit.style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 8 + 'deg');
+      });
+      hero.addEventListener('pointerleave', () => {
+        unit.style.removeProperty('--ry'); unit.style.removeProperty('--rx');
+      });
+      document.querySelectorAll('.project').forEach(card => card.addEventListener('pointermove', e => {
+        const b = card.getBoundingClientRect();
+        card.style.setProperty('--mx', e.clientX - b.left + 'px');
+        card.style.setProperty('--my', e.clientY - b.top + 'px');
+      }));
+    }
+
+    /* Pluie de code violette en arrière-plan */
+    const cv = document.getElementById('rain'), cx = cv.getContext('2d');
+    const glyphs = '01<>{}[]()=/;$#アイウエカキクケコ';
+    let drops = [], last = 0;
+    function size() {
+      if (cv.width === innerWidth && cv.height >= innerHeight) return;
+      cv.width = innerWidth; cv.height = innerHeight;
+      drops = Array.from({ length: Math.ceil(cv.width / 22) }, () => Math.random() * cv.height / 22 | 0);
+    }
+    size();
+    addEventListener('resize', size);
+    requestAnimationFrame(function draw(now) {
+      requestAnimationFrame(draw);
+      if (now - last < 70) return;
+      last = now;
+      cx.globalCompositeOperation = 'destination-out';
+      cx.fillStyle = 'rgba(0,0,0,.07)';
+      cx.fillRect(0, 0, cv.width, cv.height);
+      cx.globalCompositeOperation = 'source-over';
+      cx.fillStyle = '#c678dd';
+      cx.font = '14px Consolas, Menlo, monospace';
+      drops.forEach((y, i) => {
+        cx.fillText(glyphs[Math.random() * glyphs.length | 0], i * 22, y * 22);
+        drops[i] = y * 22 > cv.height && Math.random() > .97 ? 0 : y + 1;
+      });
+    });
+  }
 </script>
 </body>
 </html>
